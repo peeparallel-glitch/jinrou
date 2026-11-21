@@ -16664,89 +16664,73 @@ const SHOP_ROLE_DEFS = [
 
       const roleNamesI18n = {
         seer: { ja: '賢者', en: 'Sage', zh: '贤者', ko: '현자', fr: 'Voyant' },
-        medium: { ja: '聖職者', en: 'Cleric', zh: '圣职者', ko: '성직자', fr: 'Médium' },
+        medium: { ja: '聖職者', en: 'Cleric', zh: '圣职者', ko: '성직者', fr: 'Médium' },
         knight: { ja: '聖騎士', en: 'Holy Knight', zh: '圣骑士', ko: '성기사', fr: 'Chevalier' }
       };
       const rName = (roleNamesI18n[requestedRole] && roleNamesI18n[requestedRole][lang]) || requestedRole;
 
+      // 聖騎士（騎士）は一斉質問では原則名乗り出ない（処刑危機でなければ徹底潜伏）
+      if (requestedRole === 'knight') {
+        if (!isAccused) {
+          return { willCo: false, dialogue: '', reason: 'knight_silent_protect' };
+        }
+      }
+
       // ケースA: 本人がその「本当の役職」を持っている場合
       if (realRole === requestedRole) {
         if (isAccused || hasFakeCoExists(requestedRole)) {
-          // 疑われている or 偽物がいる → 85%で名乗り出る
-          willCo = Math.random() < 0.85;
+          // 疑われている or 偽物がいる → 80%で名乗り出る
+          willCo = Math.random() < 0.80;
           if (requestedRole === 'seer') {
             const history = gameState.seerHistory[char] || [];
             const historyStr = history.map(h => `${formatDay(h.day)}: ${getCharDisplayName(h.target)}【${h.result === '人狼' ? (lang === 'en' ? 'Monster' : (lang === 'fr' ? 'Monstre' : (lang === 'zh' ? '魔物' : (lang === 'ko' ? '마물' : '魔物')))) : (lang === 'en' ? 'Human' : (lang === 'fr' ? 'Humain' : (lang === 'zh' ? '人类' : (lang === 'ko' ? '인간' : '人間'))))}】`).join(lang === 'fr' ? ', ' : '、');
-            const dMap = {
-              ja: `「……待ってください。それなら私が本物の【賢者】です。これまでの鑑定結果: ${historyStr || 'まだなし'}」`,
-              en: `"...Hold! In that case, I am the true [Sage]! Past inspections: ${historyStr || 'None yet'}"`,
-              fr: `« ...Attendez ! En ce cas, c'est moi le véritable [Voyant] ! Mes inspections passées : ${historyStr || 'Aucune pour l\'instant'} »`,
-              zh: `“……且慢！既然如此，我才是真正的【贤者】！过往查验结果：${historyStr || '尚无'}”`,
-              ko: `「……잠깐 기다려 주십시오. 그렇다면 제가 진짜 【현자】입니다. 지금까지의 감정 결과: ${historyStr || '아직 없음'}」`
-            };
-            dialogue = dMap[lang] || dMap.ja;
+            const dList = [
+              `「……待ってください。それなら私が本物の【賢者】です。これまでの鑑定結果: ${historyStr || 'まだなし'}」`,
+              `「偽りの託宣に惑わされないでください。私が真の【賢者】です。${historyStr ? ' 鑑定記録: ' + historyStr : ''}」`,
+              `「神託を授かる者として見過ごせません。私が【賢者】です。${historyStr ? ' 結果: ' + historyStr : ''}」`
+            ];
+            dialogue = dList[Math.floor(Math.random() * dList.length)];
           } else if (requestedRole === 'medium') {
             const history = gameState.mediumHistory[char] || [];
             const historyStr = history.map(h => `${formatDay(h.day)}: ${getCharDisplayName(h.target)}【${h.result === '人狼' ? (lang === 'en' ? 'Monster' : (lang === 'fr' ? 'Monstre' : (lang === 'zh' ? '魔物' : (lang === 'ko' ? '마물' : '魔物')))) : (lang === 'en' ? 'Human' : (lang === 'fr' ? 'Humain' : (lang === 'zh' ? '人类' : (lang === 'ko' ? '인간' : '人間'))))}】`).join(lang === 'fr' ? ', ' : '、');
-            const dMap = {
-              ja: `「……待ってください。私こそが本物の【聖職者】です！過去の判定: ${historyStr || '処刑者の判定はまだありません'}」`,
-              en: `"...Hold! I alone am the genuine [Cleric]! Past judgment: ${historyStr || 'No executed souls examined yet'}"`,
-              fr: `« ...Attendez ! C'est moi le véritable [Médium] ! Jugements passés : ${historyStr || 'Aucune âme exécutée examinée'} »`,
-              zh: `“……且慢！在下才是真正的【圣职者】！过往判定：${historyStr || '尚无处决者判定'}”`,
-              ko: `「……잠깐 기다리시오. 저야말로 진짜 【성직자】입니다! 과거 판정: ${historyStr || '처형자의 판정은 아직 없음'}」`
-            };
-            dialogue = dMap[lang] || dMap.ja;
+            const dList = [
+              `「……待ってください。私こそが本物の【聖職者】です！過去の判定: ${historyStr || '処刑者の判定はまだありません'}」`,
+              `「死者の魂と対話できるのは私だけです。私が【聖職者】です！${historyStr ? ' ' + historyStr : ''}」`
+            ];
+            dialogue = dList[Math.floor(Math.random() * dList.length)];
           } else if (requestedRole === 'knight') {
-            const dMap = {
-              ja: `「……これ以上隠す必要はないでしょう。私が本物の【聖騎士】です。密かに護衛を続けてきました」`,
-              en: `"...There is no further need to hide. I am the true [Holy Knight]. I have protected our brethren from the shadows."`,
-              fr: `« ...Il n'est plus besoin de se cacher. Je suis le véritable [Chevalier]. J'ai protégé nos compagnons dans l'ombre. »`,
-              zh: `“……已无需再行隐匿。吾乃真正的【圣骑士】。始终在暗处默默守卫村民。”`,
-              ko: `「……더 이상 숨길 필요가 없겠군요. 제가 진짜 【성기사】입니다. 은밀히 호위를 계속해 왔습니다」`
-            };
-            dialogue = dMap[lang] || dMap.ja;
+            const dList = [
+              `「疑われているなら明かすしかありません。私が【聖騎士】です。処刑はやめてください！」`,
+              `「私を吊れば村の守りが失われます！私が本物の【聖騎士】です！」`
+            ];
+            dialogue = dList[Math.floor(Math.random() * dList.length)];
           }
         } else {
-          // 平穏な場合 → 30%で潜伏解除
-          willCo = Math.random() < 0.30;
-          if (willCo) {
-            const dMap = {
-              ja: `「ふむ、私からは特に……いや、これ以上隠す必要もないか。実は私が【${rName}】です」`,
-              en: `"Hm, I had naught to say... but no, there is no need to keep secrets. In truth, I am the [${rName}]."`,
-              fr: `« Hum, je n'avais rien à ajouter... mais non, plus besoin de secret. En vérité, c'est moi le [${rName}]. »`,
-              zh: `“唔，某本无多言……不过，此时亦无需隐瞒。实不相瞒，我便是【${rName}】。”`,
-              ko: `「흠, 저는 딱히…… 아니, 더 숨길 이유도 없겠군요. 사실 제가 【${rName}】입니다」`
-            };
-            dialogue = dMap[lang] || dMap.ja;
+          // 平穏な場合 → 聖騎士以外で25%で潜伏解除
+          if (requestedRole !== 'knight') {
+            willCo = Math.random() < 0.25;
+            if (willCo) {
+              const dList = [
+                `「私からは特に……いや、これ以上隠す必要もないでしょう。私が【${rName}】です」`,
+                `「村の混乱を収めるため名乗り出ます。私が【${rName}】を務めています」`
+              ];
+              dialogue = dList[Math.floor(Math.random() * dList.length)];
+            }
           }
         }
       }
       // ケースB: 魔物・魔教徒の場合（嘘の対抗CO・ブラフ）
       else if (realRole === 'wolf' || realRole === 'madman') {
-        // 自分が疑われている場合に60%で嘘COする
-        if (isAccused && Math.random() < 0.60) {
+        // 自分が疑われている場合に40%で嘘COする
+        if (isAccused && Math.random() < 0.40) {
           willCo = true;
-          const dMap = {
-            ja: `「ちょっと待ってください！ それなら私も【${rName}】です！ 対抗CO・報告をここに開示します！」`,
-            en: `"Wait a moment! If so, then I too am the [${rName}]! Here is my counter-claim and revelation!"`,
-            fr: `« Un instant ! Dans ce cas, moi aussi je suis le [${rName}] ! Voici ma contre-revendication ! »`,
-            zh: `“且慢！既然如此，我也是【${rName}】！在此提出对立声明与汇报！”`,
-            ko: `「잠깐 기다리시오! 그렇다면 나 역시 【${rName}】이오! 대항 선언과 보고를 여기에 밝히겠소!」`
-          };
-          dialogue = dMap[lang] || dMap.ja;
+          const dList = [
+            `「待ってください！ それなら私も【${rName}】です！ 対抗COします！」`,
+            `「その発言は見過ごせません。私こそが【${rName}】です！」`
+          ];
+          dialogue = dList[Math.floor(Math.random() * dList.length)];
         }
-        // 疑われていなくても場を混乱させたい場合、15%で嘘CO
-        else if (!isAccused && Math.random() < 0.15) {
-          willCo = true;
-          const dMap = {
-            ja: `「……実は黙っていましたが、私こそが【${rName}】です。これまでの結果をお伝えします」`,
-            en: `"...I held my tongue until now, but I am the [${rName}]. Let me share what I have seen."`,
-            fr: `« ...Je gardais le silence jusqu'alors, mais c'est moi le [${rName}]. Laissez-moi vous révéler ce que j'ai vu. »`,
-            zh: `“……此前某隐忍不发，实则我才是【${rName}】。容我道出迄今所得结果。”`,
-            ko: `「……사실 입을 다물고 있었으나, 저야말로 【${rName}】입니다. 지금까지의 결과를 전해 드리지요」`
-          };
-          dialogue = dMap[lang] || dMap.ja;
-        }
+        // 疑われていない平穏時は、ゲーム開始直後の不用意な自滅COを避けるため一斉質問では名乗り出ない（潜伏・様子見）
       }
       // ケースC: 一般村人 → 基本沈黙
       else {
@@ -16756,7 +16740,6 @@ const SHOP_ROLE_DEFS = [
       return { willCo, dialogue, reason: willCo ? 'co_decided' : 'silent' };
     }
 
-    // 一斉質問ハンドラ: プレイヤーが「ほかに〇〇の対抗やCOはいませんか？」を発動
     async function triggerMassRoleCall(requestedRole) {
       if (gameState.gameOver || gameState.phase !== '昼') return;
 
