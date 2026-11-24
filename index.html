@@ -3909,7 +3909,217 @@
       transform: scale(1.04);
       background: linear-gradient(135deg, rgba(220, 38, 38, 0.95), rgba(153, 27, 27, 1));
     }
-  </style>
+  
+
+/* =====================================================
+   🎓 チュートリアル（初回案内）スポットライト & ツールチップ
+   ===================================================== */
+#tutorial-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 100000;
+  pointer-events: auto;
+  user-select: none;
+  transition: opacity 0.3s ease;
+}
+
+#tutorial-overlay.hidden {
+  display: none !important;
+}
+
+/* スポットライトくり抜きフレーム */
+#tutorial-spotlight {
+  position: absolute;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.78);
+  border: 2px solid var(--accent-gold, #f59e0b);
+  border-radius: 8px;
+  pointer-events: none;
+  transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  box-sizing: border-box;
+}
+
+/* くり抜きなしの全景表示時 */
+#tutorial-spotlight.no-target {
+  border: none;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.72);
+}
+
+/* 説明吹き出しカード */
+#tutorial-tooltip {
+  position: absolute;
+  width: min(92vw, 480px);
+  background: rgba(18, 22, 38, 0.96);
+  border: 1.5px solid var(--accent-gold, #f59e0b);
+  border-radius: 12px;
+  padding: 1.1rem 1.25rem 0.9rem 1.25rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.65), 0 0 15px rgba(245, 158, 11, 0.2);
+  backdrop-filter: blur(10px);
+  color: var(--text-main, #e2e8f0);
+  box-sizing: border-box;
+  transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  z-index: 100001;
+}
+
+.tutorial-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding-bottom: 0.4rem;
+}
+
+.tutorial-step-title {
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: var(--accent-gold, #f59e0b);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.tutorial-progress-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted, #94a3b8);
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.15rem 0.55rem;
+  border-radius: 10px;
+}
+
+.tutorial-body-text {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #f1f5f9;
+  margin-bottom: 1rem;
+  white-space: pre-line;
+  min-height: 2.8rem;
+}
+
+.tutorial-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tutorial-btn-group-left {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.tutorial-btn-group-right {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-tutorial {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: none;
+}
+
+.btn-tutorial-skip {
+  background: transparent;
+  color: var(--text-muted, #94a3b8);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.btn-tutorial-skip:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.btn-tutorial-prev {
+  background: rgba(51, 65, 85, 0.8);
+  color: #cbd5e1;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+.btn-tutorial-prev:hover {
+  background: rgba(71, 85, 105, 1);
+  color: #fff;
+}
+
+.btn-tutorial-next {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #0f172a;
+  border: 1px solid #fbbf24;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
+}
+.btn-tutorial-next:hover {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  transform: translateY(-1px);
+}
+
+/* 初回確認モーダル (#tutorial-confirm-dialog) */
+#tutorial-confirm-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(90vw, 420px);
+  background: rgba(15, 23, 42, 0.98);
+  border: 2px solid var(--accent-gold, #f59e0b);
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8);
+  z-index: 100005;
+  text-align: center;
+  color: #f8fafc;
+}
+
+.tutorial-confirm-title {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: var(--accent-gold, #f59e0b);
+  margin-bottom: 0.8rem;
+}
+
+.tutorial-confirm-desc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+  margin-bottom: 1.3rem;
+}
+
+.tutorial-confirm-buttons {
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+}
+
+.btn-confirm-start {
+  flex: 1;
+  padding: 0.7rem 1rem;
+  font-size: 0.92rem;
+  font-weight: bold;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #0f172a;
+  border: 1px solid #fbbf24;
+  cursor: pointer;
+}
+
+.btn-confirm-skip {
+  flex: 1;
+  padding: 0.7rem 1rem;
+  font-size: 0.92rem;
+  font-weight: bold;
+  border-radius: 8px;
+  background: rgba(51, 65, 85, 0.6);
+  color: #94a3b8;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+}
+
+</style>
 <body>
   <div id="custom-role-tooltip"></div>
   <!-- 🩸 誤審テロップ演出用オーバーレイ -->
@@ -4595,7 +4805,18 @@
         <button class="modal-close-btn" onclick="closeModal('settings-modal')">✕</button>
       </div>
       <div class="modal-body">
+        
         <div class="setting-item" style="margin-bottom: 1.2rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--border-color);">
+          <div class="setting-label-row">
+            <label id="lbl-tutorial-autoshow" style="font-size:0.85rem; color:var(--text-secondary); font-weight:600;">
+              🎓 チュートリアルの自動表示
+            </label>
+          </div>
+          <button class="btn btn-secondary" onclick="resetTutorialAutoShow()" style="width: 100%; font-weight: bold; background: rgba(30,41,59,0.8); border: 1px solid var(--accent-gold); color: var(--accent-gold); padding: 0.6rem; font-size: 0.85rem;">
+            🔄 次回ゲーム開始時にチュートリアルを再表示する
+          </button>
+        </div>
+<div class="setting-item" style="margin-bottom: 1.2rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--border-color);">
           <div class="setting-label-row">
             <label for="language-setting" id="lbl-language-setting">🌐 Language / 言語</label>
           </div>
@@ -4988,6 +5209,7 @@
         </div>
       </div>
       <div class="modal-footer">
+        <button class="btn btn-secondary" id="btn-tutorial-replay-play" onclick="replayTutorialFromMenu()" style="margin-right:auto; font-weight:bold; background:linear-gradient(135deg,#f59e0b,#d97706); color:#0f172a; border:1px solid #fbbf24;">🎓 チュートリアルを体験する</button>
         <button class="btn btn-primary" onclick="closeModal('how-to-play-modal')">閉じる</button>
       </div>
     </div>
@@ -7220,7 +7442,26 @@ ${speakerName}の発言:`;
         result_btn_next_chapter: "⚔️ 次の章へ進む（第{ch}章）",
         result_btn_grand_ending: "✨📜 エンディングへ",
         result_btn_replay: "🔄 もう一度プレイ",
-        result_btn_to_title: "🏠 タイトルへ"
+        result_btn_to_title: "🏠 タイトルへ",
+        lbl_tutorial_autoshow: "🎓 チュートリアルの自動表示",
+        btn_tutorial_reset: "🔄 次回ゲーム開始時にチュートリアルを再表示する",
+        lbl_name_setting: "📒 村人の名前変更",
+        btn_custom_names_setting: "📝 村人の名前設定（カスタマイズ）",
+        lbl_gender_voice: "👥 性別に合わせた音声",
+        opt_gender_voice_on: "ON (顔の性別・年齢で切り替え)",
+        opt_gender_voice_off: "OFF (従来の固定音声)",
+        btn_preview_male_voice: "🔊 男性の声を試聴",
+        btn_preview_female_voice: "🔊 女性の声を試聴",
+        gender_voice_notice: "⚠️ お使いの環境では、男女の声の差が小さい場合があります",
+        lbl_face_assignment: "👤 顔の割り当て",
+        opt_face_gender_match: "性別に合わせる (標準)",
+        opt_face_pure_random: "完全ランダム (性別無視)",
+        lbl_auto_scroll_speaker: "📜 発言者へ自動スクロール",
+        opt_fullscreen_on: "ON (全画面表示)",
+        opt_fullscreen_off: "OFF (通常表示)",
+        opt_on_enabled: "ON (有効)",
+        opt_off_disabled: "OFF (無効)",
+        btn_tutorial_replay: "🎓 チュートリアルを体験する"
       },
       en: {
         main_title: "Solo Werewolf<br><span class=\"sub-title\">~The Judgment of the Hero~</span>",
@@ -7441,7 +7682,26 @@ ${speakerName}の発言:`;
         result_btn_next_chapter: "⚔️ Advance to Chapter {ch}",
         result_btn_grand_ending: "✨📜 To Ending",
         result_btn_replay: "🔄 Play Again",
-        result_btn_to_title: "🏠 Back to Title"
+        result_btn_to_title: "🏠 Back to Title",
+        lbl_tutorial_autoshow: "🎓 Tutorial Auto-Display",
+        btn_tutorial_reset: "🔄 Show Tutorial Again on Next Game Start",
+        lbl_name_setting: "📒 Villager Name Settings",
+        btn_custom_names_setting: "📝 Villager Name Settings (Customize)",
+        lbl_gender_voice: "👥 Gender-Based Voice",
+        opt_gender_voice_on: "ON (Switch by Face Gender/Age)",
+        opt_gender_voice_off: "OFF (Fixed Legacy Voice)",
+        btn_preview_male_voice: "🔊 Preview Male Voice",
+        btn_preview_female_voice: "🔊 Preview Female Voice",
+        gender_voice_notice: "⚠️ Your environment may have minimal difference between male and female voices.",
+        lbl_face_assignment: "👤 Face Assignment",
+        opt_face_gender_match: "Match Gender (Default)",
+        opt_face_pure_random: "Full Random (Ignore Gender)",
+        lbl_auto_scroll_speaker: "📜 Auto-Scroll to Speaker",
+        opt_fullscreen_on: "ON (Fullscreen)",
+        opt_fullscreen_off: "OFF (Windowed)",
+        opt_on_enabled: "ON (Enabled)",
+        opt_off_disabled: "OFF (Disabled)",
+        btn_tutorial_replay: "🎓 Try the Tutorial"
       },
       zh: {
         main_title: "独行人狼<br><span class=\"sub-title\">〜审判之勇者〜</span>",
@@ -7662,7 +7922,26 @@ ${speakerName}の発言:`;
         result_btn_next_chapter: "⚔️ 进军下一章（第{ch}章）",
         result_btn_grand_ending: "✨📜 前往结局",
         result_btn_replay: "🔄 再玩一次",
-        result_btn_to_title: "🏠 返回标题界面"
+        result_btn_to_title: "🏠 返回标题界面",
+        lbl_tutorial_autoshow: "🎓 新手引导自动显示" /* 要ネイティブ確認 */,
+        btn_tutorial_reset: "🔄 下次游戏开始时重新显示新手引导" /* 要ネイティブ確認 */,
+        lbl_name_setting: "📒 村民姓名变更" /* 要ネイティブ確認 */,
+        btn_custom_names_setting: "📝 村民名称设置（自定义）" /* 要ネイティブ確認 */,
+        lbl_gender_voice: "👥 性别匹配音声" /* 要ネイティブ確認 */,
+        opt_gender_voice_on: "开启 (根据外貌性别·年龄切换)" /* 要ネイティブ確認 */,
+        opt_gender_voice_off: "关闭 (固定音声)" /* 要ネイティブ確認 */,
+        btn_preview_male_voice: "🔊 试听男性音声" /* 要ネイティブ確認 */,
+        btn_preview_female_voice: "🔊 试听女性音声" /* 要ネイティブ確認 */,
+        gender_voice_notice: "⚠️ 您的设备环境中，男女音声差异可能较小。" /* 要ネイティブ確認 */,
+        lbl_face_assignment: "👤 头像分配" /* 要ネイティブ確認 */,
+        opt_face_gender_match: "匹配性别（标准）" /* 要ネイティブ確認 */,
+        opt_face_pure_random: "完全随机（忽略性别）" /* 要ネイティブ確認 */,
+        lbl_auto_scroll_speaker: "📜 自动滚动至发言者" /* 要ネイティブ確認 */,
+        opt_fullscreen_on: "开启（全屏显示）" /* 要ネイティブ確認 */,
+        opt_fullscreen_off: "关闭（普通显示）" /* 要ネイティブ確認 */,
+        opt_on_enabled: "开启（有效）" /* 要ネイティブ確認 */,
+        opt_off_disabled: "关闭（无效）" /* 要ネイティブ確認 */,
+        btn_tutorial_replay: "🎓 体验新手引导" /* 要ネイティブ確認 */
       },
       ko: {
         main_title: "나홀로 늑대인간<br><span class=\"sub-title\">〜심판의 용사〜</span>",
@@ -7883,7 +8162,26 @@ ${speakerName}の発言:`;
         result_btn_next_chapter: "⚔️ 다음 장으로 진행 (제{ch}장)",
         result_btn_grand_ending: "✨📜 엔딩으로",
         result_btn_replay: "🔄 다시 플레이",
-        result_btn_to_title: "🏠 타이틀로"
+        result_btn_to_title: "🏠 타이틀로",
+        lbl_tutorial_autoshow: "🎓 튜토리얼 자동 표시" /* 要ネイティブ確認 */,
+        btn_tutorial_reset: "🔄 다음 게임 시작 시 튜토리얼 다시 표시" /* 要ネイティブ確認 */,
+        lbl_name_setting: "📒 주민 이름 변경" /* 要ネイティブ確認 */,
+        btn_custom_names_setting: "📝 주민 이름 설정（커스텀）" /* 要ネイティブ確認 */,
+        lbl_gender_voice: "👥 성별에 맞춘 음성" /* 要ネイティブ確認 */,
+        opt_gender_voice_on: "켜기 (외모 성별·나이로 전환)" /* 要ネイティブ確認 */,
+        opt_gender_voice_off: "끄기 (기존 고정 음성)" /* 要ネイティブ確認 */,
+        btn_preview_male_voice: "🔊 남성 목소리 미리 듣기" /* 要ネイティブ確認 */,
+        btn_preview_female_voice: "🔊 여성 목소리 미리 듣기" /* 要ネイティブ確認 */,
+        gender_voice_notice: "⚠️ 사용 환경에 따라 남녀 목소리 차이가 적을 수 있습니다." /* 要ネイティブ確認 */,
+        lbl_face_assignment: "👤 얼굴 배정" /* 要ネイティブ確認 */,
+        opt_face_gender_match: "성별에 맞추기 (기본)" /* 要ネイティブ確認 */,
+        opt_face_pure_random: "완전 랜덤 (성별 무시)" /* 要ネイティブ確認 */,
+        lbl_auto_scroll_speaker: "📜 발언자로 자동 스크롤" /* 要ネイティブ確認 */,
+        opt_fullscreen_on: "켜기（전체 화면）" /* 要ネイティブ確認 */,
+        opt_fullscreen_off: "끄기（일반 표시）" /* 要ネイティブ確認 */,
+        opt_on_enabled: "켜기（유효）" /* 要ネイティブ確認 */,
+        opt_off_disabled: "끄기（무효）" /* 要ネイティブ確認 */,
+        btn_tutorial_replay: "🎓 튜토리얼 체험하기" /* 要ネイティブ確認 */
       },
       fr: {
         main_title: "Loup-Garou Solo<br><span class=\"sub-title\">~Le Jugement du Héros~</span>",
@@ -8092,7 +8390,26 @@ ${speakerName}の発言:`;
         result_btn_next_chapter: "⚔️ Passer au Chapitre {ch}",
         result_btn_grand_ending: "✨📜 Vers la Fin",
         result_btn_replay: "🔄 Rejouer",
-        result_btn_to_title: "🏠 Retour au Titre"
+        result_btn_to_title: "🏠 Retour au Titre",
+        lbl_tutorial_autoshow: "🎓 Affichage automatique du tutoriel" /* 要ネイティブ確認 */,
+        btn_tutorial_reset: "🔄 Réafficher le tutoriel au prochain démarrage" /* 要ネイティブ確認 */,
+        lbl_name_setting: "📒 Changement de nom des villageois" /* 要ネイティブ確認 */,
+        btn_custom_names_setting: "📝 Personnalisation des noms des villageois" /* 要ネイティブ確認 */,
+        lbl_gender_voice: "👥 Voix selon le genre" /* 要ネイティブ確認 */,
+        opt_gender_voice_on: "ON (Selon le genre/âge du visage)" /* 要ネイティブ確認 */,
+        opt_gender_voice_off: "OFF (Voix fixe classique)" /* 要ネイティブ確認 */,
+        btn_preview_male_voice: "🔊 Aperçu voix masculine" /* 要ネイティブ確認 */,
+        btn_preview_female_voice: "🔊 Aperçu voix féminine" /* 要ネイティブ確認 */,
+        gender_voice_notice: "⚠️ Dans votre environnement, la différence entre voix masculines et féminines peut être faible." /* 要ネイティブ確認 */,
+        lbl_face_assignment: "👤 Attribution des visages" /* 要ネイティブ確認 */,
+        opt_face_gender_match: "Correspondre au genre (défaut)" /* 要ネイティブ確認 */,
+        opt_face_pure_random: "Totalement aléatoire (ignorer genre)" /* 要ネイティブ確認 */,
+        lbl_auto_scroll_speaker: "📜 Défiler automatiquement vers l'orateur" /* 要ネイティブ確認 */,
+        opt_fullscreen_on: "ON (Plein écran)" /* 要ネイティブ確認 */,
+        opt_fullscreen_off: "OFF (Fenêtré)" /* 要ネイティブ確認 */,
+        opt_on_enabled: "ON (Activé)" /* 要ネイティブ確認 */,
+        opt_off_disabled: "OFF (Désactivé)" /* 要ネイティブ確認 */,
+        btn_tutorial_replay: "🎓 Essayer le tutoriel" /* 要ネイティブ確認 */
       },
     };
 
@@ -8316,6 +8633,54 @@ ${speakerName}の発言:`;
       const btnSkipExecute = document.getElementById('btn-skip-execute');
       if (btnSkipExecute) btnSkipExecute.textContent = t.btn_skip_execute;
 
+
+      // 設定モーダル - 新規翻訳対応項目
+      const lblTutAutoshow = document.getElementById('lbl-tutorial-autoshow');
+      if (lblTutAutoshow && t.lbl_tutorial_autoshow) lblTutAutoshow.textContent = t.lbl_tutorial_autoshow;
+      const btnTutReset = document.querySelector('#settings-modal button[onclick*="resetTutorialAutoShow"]');
+      if (btnTutReset && t.btn_tutorial_reset) btnTutReset.textContent = t.btn_tutorial_reset;
+      const lblNameSetting = document.getElementById('lbl-name-setting');
+      if (lblNameSetting && t.lbl_name_setting) lblNameSetting.textContent = t.lbl_name_setting;
+      const btnCustomNamesSetting = document.getElementById('btn-open-name-modal');
+      if (btnCustomNamesSetting && t.btn_custom_names_setting) btnCustomNamesSetting.textContent = t.btn_custom_names_setting;
+      const lblGenderVoice = document.getElementById('lbl-gender-voice-toggle');
+      if (lblGenderVoice && t.lbl_gender_voice) lblGenderVoice.textContent = t.lbl_gender_voice;
+      const genderVoiceSelect = document.getElementById('gender-voice-toggle');
+      if (genderVoiceSelect && genderVoiceSelect.options.length >= 2) {
+        if (t.opt_gender_voice_on) genderVoiceSelect.options[0].textContent = t.opt_gender_voice_on;
+        if (t.opt_gender_voice_off) genderVoiceSelect.options[1].textContent = t.opt_gender_voice_off;
+      }
+      const btnPreviewMale = document.querySelector('#gender-voice-setting-item button[onclick*="male"]');
+      if (btnPreviewMale && t.btn_preview_male_voice) btnPreviewMale.textContent = t.btn_preview_male_voice;
+      const btnPreviewFemale = document.querySelector('#gender-voice-setting-item button[onclick*="female"]');
+      if (btnPreviewFemale && t.btn_preview_female_voice) btnPreviewFemale.textContent = t.btn_preview_female_voice;
+      const genderVoiceNotice = document.getElementById('gender-voice-notice');
+      if (genderVoiceNotice && t.gender_voice_notice) genderVoiceNotice.textContent = t.gender_voice_notice;
+      const lblFaceAssign = document.querySelector('label[for="face-assignment-mode-toggle"]');
+      if (lblFaceAssign && t.lbl_face_assignment) lblFaceAssign.textContent = t.lbl_face_assignment;
+      const faceAssignSelect = document.getElementById('face-assignment-mode-toggle');
+      if (faceAssignSelect && faceAssignSelect.options.length >= 2) {
+        if (t.opt_face_gender_match) faceAssignSelect.options[0].textContent = t.opt_face_gender_match;
+        if (t.opt_face_pure_random) faceAssignSelect.options[1].textContent = t.opt_face_pure_random;
+      }
+      const lblAutoScroll = document.querySelector('label[for="auto-scroll-speaker-toggle"]');
+      if (lblAutoScroll && t.lbl_auto_scroll_speaker) lblAutoScroll.textContent = t.lbl_auto_scroll_speaker;
+      const autoScrollSelect = document.getElementById('auto-scroll-speaker-toggle');
+      if (autoScrollSelect && autoScrollSelect.options.length >= 2) {
+        if (t.opt_off_disabled) autoScrollSelect.options[0].textContent = t.opt_off_disabled;
+        if (t.opt_on_enabled) autoScrollSelect.options[1].textContent = t.opt_on_enabled;
+      }
+      const fullscreenSelect = document.getElementById('fullscreen-toggle');
+      if (fullscreenSelect && fullscreenSelect.options.length >= 2) {
+        if (t.opt_fullscreen_off) fullscreenSelect.options[0].textContent = t.opt_fullscreen_off;
+        if (t.opt_fullscreen_on) fullscreenSelect.options[1].textContent = t.opt_fullscreen_on;
+      }
+      const speechSelectEl = document.getElementById('speech-enabled-toggle');
+      if (speechSelectEl && speechSelectEl.options.length >= 2) {
+        if (t.opt_on_enabled) speechSelectEl.options[0].textContent = t.opt_on_enabled;
+        if (t.opt_off_disabled) speechSelectEl.options[1].textContent = t.opt_off_disabled;
+      }
+
       // 設定モーダル
       const settingsH2 = document.querySelector('#settings-modal .modal-header h2');
       if (settingsH2) settingsH2.textContent = t.settings_title;
@@ -8452,6 +8817,10 @@ ${speakerName}の発言:`;
       renderSaveModalContent();
 
       // 遊び方モーダル (#how-to-play-modal)
+      // 遊び方モーダルのチュートリアル体験ボタン
+      const btnTutorialReplay = document.getElementById('btn-tutorial-replay-play') || document.querySelector('#how-to-play-modal button[onclick*="Tutorial"]') || document.querySelector('#how-to-play-modal button[onclick*="tutorial"]');
+      if (btnTutorialReplay && t.btn_tutorial_replay) btnTutorialReplay.textContent = t.btn_tutorial_replay;
+
       const howToPlayH2 = document.querySelector('#how-to-play-modal .modal-header h2');
       if (howToPlayH2 && t.how_to_play_title) howToPlayH2.textContent = t.how_to_play_title;
       const howToPlayCloseBtn = document.querySelector('#how-to-play-modal .modal-footer .btn-primary');
@@ -8676,6 +9045,43 @@ ${speakerName}の発言:`;
     /**
      * 📖 遊び方モーダル（#how-to-play-modal）の多言語コンテンツ描画
      */
+
+    // ============================================================
+    // 開発用: 翻訳チェック window.checkI18N()
+    // ============================================================
+    window.checkI18N = function() {
+      const langs = ['en', 'zh', 'ko', 'fr'];
+      const jaKeys = Object.keys(I18N_TRANSLATIONS.ja || {});
+      const results = { missing: {}, same_as_ja: {}, has_kana: {} };
+      langs.forEach(lang => {
+        const tr = I18N_TRANSLATIONS[lang] || {};
+        results.missing[lang] = jaKeys.filter(k => !tr[k]);
+        results.same_as_ja[lang] = jaKeys.filter(k => tr[k] && tr[k] === I18N_TRANSLATIONS.ja[k]);
+        results.has_kana[lang] = Object.entries(tr).filter(([k,v]) => typeof v === 'string' && /[ぁ-んァ-ン]/.test(v)).map(([k]) => k);
+      });
+      console.group('[checkI18N] 翻訳チェック結果');
+      langs.forEach(lang => {
+        console.group('[' + lang + ']');
+        console.log('欠けているキー数:', results.missing[lang].length, results.missing[lang]);
+        console.log('jaと同値のキー数:', results.same_as_ja[lang].length, results.same_as_ja[lang]);
+        console.log('ひらがな/カタカナ含むキー数:', results.has_kana[lang].length, results.has_kana[lang]);
+        console.groupEnd();
+      });
+      const ptIds = Object.keys(PIPELINE_TEMPLATES);
+      const ptLangs = {zh: 0, ko: 0, fr: 0};
+      ptIds.forEach(id => {
+        const t2 = PIPELINE_TEMPLATES[id];
+        if (t2) {
+          if (t2.zh) ptLangs.zh++;
+          if (t2.ko) ptLangs.ko++;
+          if (t2.fr) ptLangs.fr++;
+        }
+      });
+      console.log('[PIPELINE_TEMPLATES] 総数:', ptIds.length, '| zh:', ptLangs.zh, '| ko:', ptLangs.ko, '| fr:', ptLangs.fr);
+      console.groupEnd();
+      return results;
+    };
+
     function renderHowToPlayModalContent(lang) {
       const container = document.querySelector('#how-to-play-modal .rule-explanation');
       if (!container) return;
@@ -10562,6 +10968,592 @@ ${speakerName}の発言:`;
 
       renderVillageStats();
     }
+
+        // =====================================================
+    // 🎓 チュートリアル（初回案内）システム
+    // =====================================================
+
+    let isTutorialActive = false;
+    let currentTutorialStepIndex = 0;
+    let tutorialPreActiveView = 1;
+    let tutorialResumeCallback = null;
+
+    function getTutorialStorageKey(key) {
+      const prefix = (typeof IS_DEMO !== 'undefined' && IS_DEMO) ? 'jinnrou_demo_' : 'jinnrou_';
+      return prefix + key;
+    }
+
+    const TUTORIAL_TEXTS = {
+      ja: {
+        confirm_title: "🎓 初回チュートリアルのご案内",
+        confirm_desc: "はじめての方へ。ゲームの流れを、2〜3分で確認できます。",
+        confirm_start: "チュートリアルを見る",
+        confirm_skip: "スキップ",
+        btn_next: "次へ",
+        btn_prev: "戻る",
+        btn_skip: "スキップ",
+        btn_finish: "審判を開始する",
+        toast_title_only: "チュートリアルは実際のゲーム画面を用いてご案内します。ゲーム開始後に画面上部の『📖 遊び方』ボタンからいつでも再生できます！",
+        steps: [
+          {
+            title: "勇者の使命",
+            text: "あなたは“審判の勇者”です。\n村人に化けた魔物を見つけ、審判を下して、村を救ってください。"
+          },
+          {
+            title: "状況ステータス表示",
+            text: "村の規模と配役、日数、信頼度が表示されます。\n無実の村人を処刑すると、信頼度が下がります。"
+          },
+          {
+            title: "3つの画面とタブ切り替え",
+            text: "画面は3つのタブに分かれています。\nタブ、または左右の矢印で切り替えます。"
+          },
+          {
+            title: "[1. 仮想投票・疑い度履歴]",
+            text: "村人たちが、今、誰を疑っているかが分かります。\n疑いの変化から、怪しい人を探しましょう。"
+          },
+          {
+            title: "[2. 村人一覧・尋問]",
+            text: "村人の顔、名前、役職の名乗り（賢者COなど）が見えます。\nここから質問したり、裁く相手を選んだりします。"
+          },
+          {
+            title: "一斉質問と自由尋問",
+            text: "『一斉質問』で同じ役職を名乗る人がいないか確認できます。\n下の入力欄から、自由に質問もできます。"
+          },
+          {
+            title: "勇者の裁きへ進む",
+            text: "議論が済んだら、『勇者の裁きへ進む』。\n処刑する人を選んで、審判を下します。"
+          },
+          {
+            title: "[3. 発言ログ・確定情報]",
+            text: "村人たちの発言がリアルタイムに流れます。\n発言の食い違いや矛盾に注目しましょう。"
+          },
+          {
+            title: "本日の確定情報（能力報告）",
+            text: "『確定情報』には、占い結果や霊視結果が出ます。\n朝の重要な手がかりがここに記録されます。"
+          },
+          {
+            title: "発言の調査（タグ・追及）",
+            text: "気になる発言には『タグ』。\n『追及する』で、その人に説明を求められます。"
+          },
+          {
+            title: "思考整理機能",
+            text: "『思考整理』で、相関図とメモが使えます。\n誰が怪しいかを整理して推理を深めましょう。"
+          },
+          {
+            title: "勝敗条件と夜の襲撃",
+            text: "魔物を全滅させれば勝ち、村人が魔物と同数になれば負けです。\n無実の人を処刑すると信頼度が低下し、夜には魔物が村人を襲います。"
+          },
+          {
+            title: "案内完了",
+            text: "このガイドは、『遊び方』から、いつでも見直せます。\nそれでは、審判を始めましょう。"
+          }
+        ]
+      },
+      en: {
+        confirm_title: "🎓 Tutorial Guide",
+        confirm_desc: "First time playing? Review how the game works in 2-3 minutes.",
+        confirm_start: "Start Tutorial",
+        confirm_skip: "Skip",
+        btn_next: "Next",
+        btn_prev: "Back",
+        btn_skip: "Skip",
+        btn_finish: "Begin Trial",
+        toast_title_only: "The tutorial uses the live game board. You can replay it anytime from the '📖 How to Play' button during a match!",
+        steps: [
+          {
+            title: "Mission of the Hero",
+            text: "You are the 'Judge Hero'.\nUnmask the monsters disguised as villagers and save the town with your judgment."
+          },
+          {
+            title: "Status Header",
+            text: "Displays village size, roster, current day, and Trust.\nExecuting innocent villagers reduces your Trust."
+          },
+          {
+            title: "Three Views Navigation",
+            text: "The screen is divided into 3 views.\nSwitch between them using the tabs or the left/right arrows."
+          },
+          {
+            title: "[1. Virtual Votes & Suspicion]",
+            text: "See who the villagers currently suspect.\nTrack changes in suspicion to uncover suspicious individuals."
+          },
+          {
+            title: "[2. Villagers & Inquiry]",
+            text: "Inspect faces, names, and claimed roles (e.g., Seer CO).\nSelect suspects here to interrogate or sentence them."
+          },
+          {
+            title: "Mass Inquiry & Free Questions",
+            text: "Use 'Mass Inquest' to check if anyone else claims the role.\nYou can also type any custom question below."
+          },
+          {
+            title: "Proceed to Judgment",
+            text: "When discussion ends, tap 'Proceed to Judgment'.\nSelect a villager to execute and deliver your verdict."
+          },
+          {
+            title: "[3. Discussion Log & Facts]",
+            text: "Villager statements appear here in real time.\nLook closely for inconsistencies and contradictions."
+          },
+          {
+            title: "Confirmed Facts (Reports)",
+            text: "Divination and spiritual results appear under 'Confirmed Facts'.\nCrucial morning clues are recorded here."
+          },
+          {
+            title: "Investigating Statements",
+            text: "Attach 'Tags' to important remarks.\nUse 'Pursue' to demand explanations from that person."
+          },
+          {
+            title: "Mind Board",
+            text: "Use the 'Mind Board' to view diagrams and take notes.\nOrganize suspect relations to sharpen your deduction."
+          },
+          {
+            title: "Victory & Night Assaults",
+            text: "Eliminate all monsters to win. If monsters equal villagers, you lose.\nExecuting innocents reduces Trust, and monsters hunt at night."
+          },
+          {
+            title: "Guide Complete",
+            text: "You can review this guide anytime from 'How to Play'.\nNow, let the tribunal begin."
+          }
+        ]
+      },
+      zh: {
+        confirm_title: "🎓 新手教程指南",
+        confirm_desc: "初次游玩？花费2至3分钟快速掌握游戏流程。",
+        confirm_start: "查看教程",
+        confirm_skip: "跳过",
+        btn_next: "下一步",
+        btn_prev: "返回",
+        btn_skip: "跳过",
+        btn_finish: "开始审判",
+        toast_title_only: "教程将在实际游戏画面中展开。游戏开始后可随时从上方的『📖 玩法』查看！",
+        steps: [
+          { title: "勇者的使命", text: "您是“审判之勇者”。\n找出伪装成村民的拟态魔物，降下正义审判，拯救村落。" },
+          { title: "状态信息栏", text: "显示村庄规模、配役、天数与信任度。\n处决无辜村民会使信任度下降。" },
+          { title: "三页面导航切换", text: "画面分为三个标签页。\n可通过点击标签或左右箭头进行切换。" },
+          { title: "[1. 虚拟投票·疑虑记录]", text: "查看村民们当前在怀疑谁。\n从疑虑的变化中寻找可疑之人的破绽。" },
+          { title: "[2. 村民名单·质询]", text: "可确认村民相貌、姓名及身份认领（贤者CO等）。\n在此选择提问或审判处决的目标。" },
+          { title: "全员质询与自由提问", text: "使用『全员质询』确认是否有其他人自认相同身份。\n亦可在下方输入栏中自由提问。" },
+          { title: "前往勇者审判", text: "讨论充分后，点击『前往勇者审判』。\n选定处决对象并降下最终裁决。" },
+          { title: "[3. 发言日志·确定情报]", text: "实时滚动村民们的发言记录。\n密切注意言论中的前后矛盾与破绽。" },
+          { title: "今日确定情报（能力报告）", text: "『确定情报』中汇总了占验与灵媒结果。\n清晨的重要线索皆记载于此。" },
+          { title: "发言调查（标记·追究）", text: "给关键发言打上『标签』。\n使用『追究』要求发言者作出解释。" },
+          { title: "思维整理", text: "打开『思维整理』可利用关系图与备忘录。\n理清怀疑对象，加深逻辑推理。" },
+          { title: "胜负条件与夜间袭击", text: "魔物全灭则胜，魔物人数达村人数则败。\n处决无辜将损耗信任度，夜间魔物亦会发动袭击。" },
+          { title: "向导结束", text: "本向导可随时从『玩法』中再次温习。\n那么，开始您的审判吧。" }
+        ]
+      },
+      ko: {
+        confirm_title: "🎓 튜토리얼 안내",
+        confirm_desc: "처음 플레이하시나요? 2~3분 동안 게임 진행 방식을 확인해 보세요.",
+        confirm_start: "튜토리얼 보기",
+        confirm_skip: "건너뛰기",
+        btn_next: "다음",
+        btn_prev: "이전",
+        btn_skip: "건너뛰기",
+        btn_finish: "심판 시작",
+        toast_title_only: "튜토리얼은 실제 게임 화면에서 진행됩니다. 게임 시작 후 상단의 '📖 플레이 방법'에서 언제든 다시 보실 수 있습니다!",
+        steps: [
+          { title: "용사의 사명", text: "당신은 '심판의 용사'입니다.\n주민으로 둔갑한 마물을 찾아내 심판을 내리고 마을을 구하세요." },
+          { title: "상황 상태 표시", text: "마을 규모, 직업 구성, 일수, 신뢰도가 표시됩니다.\n무고한 주민을 처형하면 신뢰도가 하락합니다." },
+          { title: "3개 화면 탭 전환", text: "화면은 3개의 탭으로 나뉘어 있습니다.\n탭을 터치하거나 좌우 화살표로 전환할 수 있습니다." },
+          { title: "[1. 가상 투표·의심도 이력]", text: "주민들이 현재 누구를 의심하는지 확인할 수 있습니다.\n의심의 변화를 통해 수상한 자를 추적하세요." },
+          { title: "[2. 주민 목록·심문]", text: "주민 얼굴, 이름, 직업 선언(현자 CO 등)을 확인합니다.\n여기서 질문하거나 처형할 대상을 선택합니다." },
+          { title: "일제 질문과 자유 심문", text: "'일제 질문'으로 같은 직업을 주장하는 자가 있는지 확인합니다.\n하단 입력창에서 자유 질문도 가능합니다." },
+          { title: "용사의 심판으로 이동", text: "논의가 끝나면 '용사의 심판으로 이동'을 누릅니다.\n처형할 대상을 선택해 판결을 내리세요." },
+          { title: "[3. 발언 로그·확정 정보]", text: "주민들의 대화가 실시간으로 기록됩니다.\n발언의 엇갈림과 모순에 주목하세요." },
+          { title: "오늘의 확정 정보 (능력 보고)", text: "'확정 정보'에는 점술과 영매 결과가 나타납니다.\n아침의 중요한 단서가 여기에 기록됩니다." },
+          { title: "발언 조사 (태그·추궁)", text: "눈여겨볼 발언에 '태그'를 붙이세요.\n'추궁하기'로 해당 인물에게 해명을 요구할 수 있습니다." },
+          { title: "생각 정리", text: "'생각 정리'에서 관계도와 메모를 활용합니다.\n의심 인물을 정리하며 추리를 심화하세요." },
+          { title: "승패 조건과 밤의 습격", text: "마물을 전멸시키면 승리, 마물 수가 주민 수와 같아지면 패배합니다.\n무고한 자를 처형하면 신뢰도가 깎이며 밤에는 마물이 습격합니다." },
+          { title: "안내 완료", text: "이 안내는 '플레이 방법'에서 언제든 다시 볼 수 있습니다.\n이제 심판을 시작합시다." }
+        ]
+      },
+      fr: {
+        confirm_title: "🎓 Guide Tutoriel",
+        confirm_desc: "Première partie ? Découvrez les mécaniques du jeu en 2-3 minutes.",
+        confirm_start: "Voir le tutoriel",
+        confirm_skip: "Passer",
+        btn_next: "Suivant",
+        btn_prev: "Précédent",
+        btn_skip: "Passer",
+        btn_finish: "Commencer le Jugement",
+        toast_title_only: "Le tutoriel se déroule sur l'écran de jeu. Vous pourrez le revoir à tout moment via le bouton '📖 Comment Jouer' !",
+        steps: [
+          { title: "La Mission du Héros", text: "Vous êtes le 'Héros du Jugement'.\nDémasquez les monstres déguisés en villageois et sauvez le village." },
+          { title: "Barre d'État", text: "Affiche la taille du village, les rôles, le jour et la Confiance.\nExécuter des innocents réduit votre Confiance." },
+          { title: "Navigation entre 3 Écrans", text: "L'écran est divisé en 3 onglets.\nBasculez entre eux grâce aux onglets ou aux flèches gauche/droite." },
+          { title: "[1. Votes Virtuels & Soupçons]", text: "Découvrez qui les villageois soupçonnent actuellement.\nSuivez l'évolution des soupçons pour repérer les imposteurs." },
+          { title: "[2. Liste des Villageois & Interrogatoire]", text: "Consultez les visages, noms et rôles déclarés (ex. CO Voyant).\nSélectionnez vos suspects ici pour les interroger ou les condamner." },
+          { title: "Appel Général & Question Libre", text: "L'Appel Général permet de vérifier les prétendants à un rôle.\nVous pouvez aussi poser des questions libres ci-dessous." },
+          { title: "Passer au Jugement du Héros", text: "Une fois le débat terminé, cliquez sur 'Passer au Jugement'.\nChoisissez un villageois à exécuter et rendez votre verdict." },
+          { title: "[3. Journal des Débats & Faits Confirmés]", text: "Les répliques des villageois défilent en temps réel.\nSurveillez attentivement les contradictions dans leurs propos." },
+          { title: "Faits Confirmés (Rapports)", text: "Les résultats de voyance et de médium sont consignés ici.\nLes indices clés du matin y sont précieusement archivés." },
+          { title: "Examen des Déclarations", text: "Ajoutez des 'Tags' aux propos cruciaux.\nUtilisez 'Poursuivre' pour exiger des explications de ce villageois." },
+          { title: "Tableau Mental", text: "Le 'Tableau Mental' propose organigrammes et notes.\nStructurez vos déductions pour affiner votre jugement." },
+          { title: "Conditions de Victoire & Nuit", text: "Éliminez tous les monstres pour vaincre. S'ils égalent les villageois, vous perdez.\nExécuter des innocents coûte de la Confiance, et la nuit les monstres rôdent." },
+          { title: "Fin du Guide", text: "Vous pouvez revoir ce guide à tout moment via 'Comment Jouer'.\nQue le jugement commence !" }
+        ]
+      }
+    };
+
+    // チュートリアルの全ステップ定義（対象要素・自動切替タブ）
+    const TUTORIAL_STEP_CONFIGS = [
+      // Step 1: 勇者の使命（全体）
+      { viewIndex: 1, selector: null },
+      // Step 2: 状況ステータス表示
+      { viewIndex: 1, selector: '.status-bar' },
+      // Step 3: 3つの画面とタブ切り替え
+      { viewIndex: 1, selector: '.nav-bar' },
+      // Step 4: タブ1: 仮想投票
+      { viewIndex: 0, selector: '#vote-history-container' },
+      // Step 5: タブ2: 村人一覧
+      { viewIndex: 1, selector: '.character-grid-wrapper' },
+      // Step 6: タブ2: 一斉質問と自由質問
+      { viewIndex: 1, selector: '.mass-call-container' },
+      // Step 7: タブ2: 勇者の裁きへ進む（ボタンまたは尋問パネル下部）
+      { viewIndex: 1, selector: '#btn-goto-decision' },
+      // Step 8: タブ3: 発言ログ全体
+      { viewIndex: 2, selector: '#log-timeline' },
+      // Step 9: タブ3: 本日の確定情報
+      { viewIndex: 2, selector: '.bulletin-board' },
+      // Step 10: タブ3: 発言の調査（最初の発言行）
+      { viewIndex: 2, selector: '#log-timeline .log-item' },
+      // Step 11: タブ3: 思考整理
+      { viewIndex: 2, selector: '#btn-open-mind-board' },
+      // Step 12: 勝敗条件（全体）
+      { viewIndex: 1, selector: null },
+      // Step 13: 案内完了（全体）
+      { viewIndex: 1, selector: null }
+    ];
+
+    /**
+     * チュートリアル初期確認モーダルのチェック＆表示
+     */
+    function checkAndShowTutorialPrompt(onDismiss) {
+      const choice = localStorage.getItem(getTutorialStorageKey('tutorial_choice'));
+      const autoShow = localStorage.getItem(getTutorialStorageKey('tutorial_auto_show'));
+      
+      // 既に選択済みかつ自動表示リセットされていない場合はそのまま続行
+      if (choice && autoShow !== 'true') {
+        if (typeof onDismiss === 'function') onDismiss();
+        return;
+      }
+
+      showTutorialConfirmDialog(onDismiss);
+    }
+
+    function showTutorialConfirmDialog(onDismiss) {
+      tutorialResumeCallback = onDismiss;
+      isTutorialActive = true;
+      cancelSpeech();
+
+      // UI作成または表示
+      let dialog = document.getElementById('tutorial-confirm-dialog');
+      if (!dialog) {
+        dialog = document.createElement('div');
+        dialog.id = 'tutorial-confirm-dialog';
+        document.body.appendChild(dialog);
+      }
+
+      const lang = currentAppLanguage || 'ja';
+      const t = TUTORIAL_TEXTS[lang] || TUTORIAL_TEXTS.ja;
+
+      dialog.innerHTML = `
+        <div class="tutorial-confirm-title">${t.confirm_title}</div>
+        <div class="tutorial-confirm-desc">${t.confirm_desc}</div>
+        <div class="tutorial-confirm-buttons">
+          <button class="btn-confirm-start" id="btn-tutorial-confirm-start">${t.confirm_start}</button>
+          <button class="btn-confirm-skip" id="btn-tutorial-confirm-skip">${t.confirm_skip}</button>
+        </div>
+      `;
+
+      dialog.style.display = 'block';
+
+      document.getElementById('btn-tutorial-confirm-start').onclick = () => {
+        dialog.style.display = 'none';
+        localStorage.setItem(getTutorialStorageKey('tutorial_choice'), 'watched');
+        localStorage.setItem(getTutorialStorageKey('tutorial_auto_show'), 'false');
+        startTutorialFlow(false);
+      };
+
+      document.getElementById('btn-tutorial-confirm-skip').onclick = () => {
+        dialog.style.display = 'none';
+        localStorage.setItem(getTutorialStorageKey('tutorial_choice'), 'skipped');
+        localStorage.setItem(getTutorialStorageKey('tutorial_auto_show'), 'false');
+        endTutorialFlow(true);
+      };
+    }
+
+    /**
+     * チュートリアル本体の開始
+     */
+    function startTutorialFlow(isReplay = false) {
+      isTutorialActive = true;
+      tutorialPreActiveView = (typeof currentViewIndex === 'number') ? currentViewIndex : 1;
+      currentTutorialStepIndex = 0;
+      cancelSpeech();
+
+      createTutorialOverlayDOM();
+      const overlay = document.getElementById('tutorial-overlay');
+      if (overlay) overlay.classList.remove('hidden');
+
+      // キーボードリスナー登録 (Enter: 次へ, Esc: スキップ)
+      window.addEventListener('keydown', handleTutorialKeyDown);
+
+      renderTutorialStep(0);
+    }
+
+    function createTutorialOverlayDOM() {
+      let overlay = document.getElementById('tutorial-overlay');
+      if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.id = 'tutorial-overlay';
+        overlay.innerHTML = `
+          <div id="tutorial-spotlight"></div>
+          <div id="tutorial-tooltip">
+            <div class="tutorial-header">
+              <span class="tutorial-step-title" id="tutorial-step-title"></span>
+              <span class="tutorial-progress-badge" id="tutorial-progress-badge"></span>
+            </div>
+            <div class="tutorial-body-text" id="tutorial-body-text"></div>
+            <div class="tutorial-footer">
+              <div class="tutorial-btn-group-left">
+                <button class="btn-tutorial btn-tutorial-skip" id="btn-tut-skip"></button>
+              </div>
+              <div class="tutorial-btn-group-right">
+                <button class="btn-tutorial btn-tutorial-prev" id="btn-tut-prev"></button>
+                <button class="btn-tutorial btn-tutorial-next" id="btn-tut-next"></button>
+              </div>
+            </div>
+          </div>
+        `;
+        document.body.appendChild(overlay);
+
+        document.getElementById('btn-tut-skip').onclick = () => endTutorialFlow(true);
+        document.getElementById('btn-tut-prev').onclick = () => prevTutorialStep();
+        document.getElementById('btn-tut-next').onclick = () => nextTutorialStep();
+
+        window.addEventListener('resize', updateTutorialSpotlightPosition);
+      }
+    }
+
+    function handleTutorialKeyDown(e) {
+      if (!isTutorialActive) return;
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        nextTutorialStep();
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        endTutorialFlow(true);
+      }
+    }
+
+    let tutorialPositionAnimTimer = null;
+
+    function renderTutorialStep(index) {
+      if (index < 0 || index >= TUTORIAL_STEP_CONFIGS.length) {
+        endTutorialFlow(false);
+        return;
+      }
+
+      currentTutorialStepIndex = index;
+      const stepConf = TUTORIAL_STEP_CONFIGS[index];
+
+      // タブの自動切り替え
+      let viewChanged = false;
+      if (typeof stepConf.viewIndex === 'number' && typeof switchView === 'function') {
+        if (currentViewIndex !== stepConf.viewIndex) {
+          switchView(stepConf.viewIndex);
+          viewChanged = true;
+        }
+      }
+
+      // 要素存在チェック（対象が指定されているが存在しない場合は自動スキップ）
+      let targetEl = null;
+      if (stepConf.selector) {
+        targetEl = document.querySelector(stepConf.selector);
+        if (!targetEl || targetEl.offsetParent === null) {
+          // 要素が見つからない・非表示の場合は次へスキップ
+          console.log(`[Tutorial] Step ${index} target (${stepConf.selector}) not found or hidden, skipping.`);
+          setTimeout(() => nextTutorialStep(), 50);
+          return;
+        }
+      }
+
+      const lang = currentAppLanguage || 'ja';
+      const t = TUTORIAL_TEXTS[lang] || TUTORIAL_TEXTS.ja;
+      const stepData = (t.steps && t.steps[index]) || TUTORIAL_TEXTS.ja.steps[index];
+
+      // UIテキスト更新
+      document.getElementById('tutorial-step-title').textContent = stepData.title;
+      document.getElementById('tutorial-progress-badge').textContent = `${index + 1} / ${TUTORIAL_STEP_CONFIGS.length}`;
+      document.getElementById('tutorial-body-text').textContent = stepData.text;
+
+      const isFirst = (index === 0);
+      const isLast = (index === TUTORIAL_STEP_CONFIGS.length - 1);
+
+      const btnPrev = document.getElementById('btn-tut-prev');
+      const btnNext = document.getElementById('btn-tut-next');
+      const btnSkip = document.getElementById('btn-tut-skip');
+
+      btnPrev.style.display = isFirst ? 'none' : 'inline-block';
+      btnPrev.textContent = t.btn_prev;
+
+      btnNext.textContent = isLast ? t.btn_finish : t.btn_next;
+      btnSkip.textContent = t.btn_skip;
+      btnSkip.style.display = isLast ? 'none' : 'inline-block';
+
+      // 既存のアニメーション監視タイマーをクリア
+      if (tutorialPositionAnimTimer) {
+        clearInterval(tutorialPositionAnimTimer);
+        tutorialPositionAnimTimer = null;
+      }
+
+      // スポットライト位置更新
+      // タブ移動アニメーション(transition: 0.3s)がある場合、移動途中ではなく完了後およびフレームごとに追随
+      updateTutorialSpotlightPosition();
+      let startTime = Date.now();
+      const animDuration = viewChanged ? 380 : 120;
+      tutorialPositionAnimTimer = setInterval(() => {
+        updateTutorialSpotlightPosition();
+        if (Date.now() - startTime >= animDuration) {
+          clearInterval(tutorialPositionAnimTimer);
+          tutorialPositionAnimTimer = null;
+          updateTutorialSpotlightPosition();
+        }
+      }, 30);
+    }
+
+    function updateTutorialSpotlightPosition() {
+      if (!isTutorialActive) return;
+
+      const spotlight = document.getElementById('tutorial-spotlight');
+      const tooltip = document.getElementById('tutorial-tooltip');
+      if (!spotlight || !tooltip) return;
+
+      const stepConf = TUTORIAL_STEP_CONFIGS[currentTutorialStepIndex];
+      let targetEl = stepConf && stepConf.selector ? document.querySelector(stepConf.selector) : null;
+
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      if (!targetEl || targetEl.offsetParent === null) {
+        // くり抜きなし（全景モード）
+        spotlight.className = 'no-target';
+        spotlight.style.top = '50%';
+        spotlight.style.left = '50%';
+        spotlight.style.width = '0px';
+        spotlight.style.height = '0px';
+
+        // 吹き出しを画面中央に配置
+        tooltip.style.top = '50%';
+        tooltip.style.left = '50%';
+        tooltip.style.transform = 'translate(-50%, -50%)';
+        return;
+      }
+
+      // 対象要素の位置計算
+      spotlight.className = '';
+      const rect = targetEl.getBoundingClientRect();
+      const pad = 6;
+      const top = Math.max(0, rect.top - pad);
+      const left = Math.max(0, rect.left - pad);
+      const width = Math.min(vw - left, rect.width + pad * 2);
+      const height = Math.min(vh - top, rect.height + pad * 2);
+
+      spotlight.style.top = `${top}px`;
+      spotlight.style.left = `${left}px`;
+      spotlight.style.width = `${width}px`;
+      spotlight.style.height = `${height}px`;
+
+      // 吹き出しの位置計算（要素の下スペースを確認し、足りなければ上に配置）
+      const tooltipWidth = tooltip.offsetWidth || Math.min(vw * 0.92, 480);
+      const tooltipHeight = tooltip.offsetHeight || 180;
+
+      let tTop = top + height + 14;
+      if (tTop + tooltipHeight > vh - 20) {
+        tTop = Math.max(16, top - tooltipHeight - 14);
+      }
+
+      let tLeft = left + (width / 2) - (tooltipWidth / 2);
+      if (tLeft < 16) tLeft = 16;
+      if (tLeft + tooltipWidth > vw - 16) tLeft = vw - tooltipWidth - 16;
+
+      tooltip.style.transform = 'none';
+      tooltip.style.top = `${tTop}px`;
+      tooltip.style.left = `${tLeft}px`;
+    }
+
+    function nextTutorialStep() {
+      if (currentTutorialStepIndex < TUTORIAL_STEP_CONFIGS.length - 1) {
+        renderTutorialStep(currentTutorialStepIndex + 1);
+      } else {
+        endTutorialFlow(false);
+      }
+    }
+
+    function prevTutorialStep() {
+      if (currentTutorialStepIndex > 0) {
+        renderTutorialStep(currentTutorialStepIndex - 1);
+      }
+    }
+
+    function endTutorialFlow(isSkipped = false) {
+      isTutorialActive = false;
+      if (tutorialPositionAnimTimer) {
+        clearInterval(tutorialPositionAnimTimer);
+        tutorialPositionAnimTimer = null;
+      }
+      window.removeEventListener('keydown', handleTutorialKeyDown);
+
+      const overlay = document.getElementById('tutorial-overlay');
+      if (overlay) overlay.classList.add('hidden');
+
+      if (!isSkipped) {
+        localStorage.setItem(getTutorialStorageKey('tutorial_completed'), 'true');
+      }
+
+      // 開始前のタブへ復元（初回自動表示なら議論タブ1）
+      if (typeof switchView === 'function') {
+        switchView(tutorialPreActiveView);
+      }
+
+      // 中断していたゲーム進行コールバックの再開
+      if (typeof tutorialResumeCallback === 'function') {
+        const cb = tutorialResumeCallback;
+        tutorialResumeCallback = null;
+        cb();
+      }
+    }
+
+    /**
+     * 遊び方モーダルからの再体験トリガー
+     */
+    function replayTutorialFromMenu() {
+      // 遊び方モーダルを閉じる
+      if (typeof closeModal === 'function') {
+        closeModal('how-to-play-modal');
+      }
+
+      const gameScreen = document.getElementById('game-screen');
+      const isGameActive = gameScreen && !gameScreen.classList.contains('hidden');
+
+      if (!isGameActive) {
+        const lang = currentAppLanguage || 'ja';
+        const t = TUTORIAL_TEXTS[lang] || TUTORIAL_TEXTS.ja;
+        alert(t.toast_title_only);
+        return;
+      }
+
+      startTutorialFlow(true);
+    }
+
+
+    
+    function resetTutorialAutoShow() {
+      localStorage.setItem(getTutorialStorageKey('tutorial_auto_show'), 'true');
+      alert('次回ゲーム開始時にチュートリアルの確認ダイアログが表示されます。');
+    }
+    window.resetTutorialAutoShow = resetTutorialAutoShow;
+    window.replayTutorialFromMenu = replayTutorialFromMenu;
 
     document.addEventListener('DOMContentLoaded', () => {
       loadSettings();
@@ -12604,7 +13596,7 @@ const SHOP_ROLE_DEFS = [
         // 1. 議論中以外（subPhase !== 'discussion'、処刑済み、ゲームオーバー）
         if (!gameState || gameState.subPhase !== 'discussion' || gameState.executedToday || gameState.gameOver) return;
         // 2. プレイヤーが一時停止中
-        if (isDiscussionPaused) return;
+        if (isTutorialActive || isDiscussionPaused) return;
         // 3. 尋問・一斉質問の処理中
         if (isInterrogatingActive) return;
         // 4. 画面が非表示（裏タブ）
@@ -15556,6 +16548,16 @@ const SHOP_ROLE_DEFS = [
       const t = I18N_TRANSLATIONS[currentAppLanguage] || I18N_TRANSLATIONS.ja;
       const timeLimitText = getFormattedDiscussionTimeText();
       const morningNewsText = (t.morning_day1_news || '初日の朝、昨夜の犠牲者は居ませんでした。全員無事です。これより1日目の議論を開始します。制限時間は{time}です。自由に対象へ質問を行ってください。').replace('{time}', timeLimitText);
+      // ★ 初回チュートリアルの案内確認（初回のみ。AI議論・ナレーション読み上げ前に待機）
+      if (typeof checkAndShowTutorialPrompt === 'function') {
+        let resume = false;
+        await new Promise(resolve => {
+          checkAndShowTutorialPrompt(() => {
+            resolve();
+          });
+        });
+      }
+
       addLogItem(t.narration_speaker || 'ナレーション', '', morningNewsText, 'narration', null, false);
       await playSpeechAsync(`${getDaySpeechText(1)}…… ${morningNewsText}`);
 
@@ -18066,380 +19068,579 @@ const SHOP_ROLE_DEFS = [
     // 4. 各意図ごとに最低8種類（断定・短文・疑問返し・感情）を確保
     // ============================================================
     const PIPELINE_TEMPLATES = {
-      // ------------------------------------------------------------
-      // 1. accuse (事実ゲート通過時の追及・非難: 最低8種)
-      // ------------------------------------------------------------
       'accuse.logic_busted.01': {
         ja: "{evidence}という事実がある以上、{addr:target}の主張は筋が通らない。明確な説明を求める。",
-        en: "Given that {evidence}, {addr:target}'s claim does not hold up. I demand a clear explanation."
+        en: "Given that {evidence}, {addr:target}'s claim does not hold up. I demand a clear explanation.",
+        zh: "{evidence}，{addr:target}的说法根本站不住脚。要求给出明确的解释。", /* 要ネイティブ確認 */
+        ko: "{evidence}라는 사실이 있는 이상, {addr:target}의 주장은 논리적으로 맞지 않는다. 명확한 설명을 요구한다.", /* 要ネイティブ確認 */
+        fr: "Au vu de {evidence}, la théorie de {addr:target} ne tient pas. J'exige une explication claire." /* 要ネイティブ確認 */
       },
       'accuse.logic_busted.02': {
         ja: "客観的なログを確認すべきだ。{evidence}。{addr:target}、この食い違いはどう説明する？",
-        en: "Examine the objective logs. {evidence}. {addr:target}, how dost thou explain this discrepancy?"
+        en: "Examine the objective logs. {evidence}. {addr:target}, how dost thou explain this discrepancy?",
+        zh: "应该核对客观日志。{evidence}。{addr:target}，这个矛盾你如何解释？", /* 要ネイティブ確認 */
+        ko: "객관적인 로그를 확인해야 한다. {evidence}. {addr:target}, 이 모순을 어떻게 설명하겠는가?", /* 要ネイティブ確認 */
+        fr: "Examinons les journaux objectifs. {evidence}. {addr:target}, comment expliques-tu cet écart ?" /* 要ネイティブ確認 */
       },
       'accuse.silence.01': {
         ja: "{addr:target}、先ほどから発言が極端に少ない。沈黙を保ち続けても疑念は深まるばかりだぞ。",
-        en: "{addr:target}, thou hast spoken remarkably little. Remaining silent will only deepen suspicion."
+        en: "{addr:target}, thou hast spoken remarkably little. Remaining silent will only deepen suspicion.",
+        zh: "{addr:target}，你从刚才开始发言就极端稀少。保持沉默只会让嫌疑越来越深。", /* 要ネイティブ確認 */
+        ko: "{addr:target}, 아까부터 발언이 극단적으로 적다. 계속 침묵을 지켜도 의혹만 깊어질 뿐이다.", /* 要ネイティブ確認 */
+        fr: "{addr:target}, tu n'as pratiquement pas parlé depuis tout à l'heure. Rester silencieux ne fera qu'approfondir les soupçons." /* 要ネイティブ確認 */
       },
       'accuse.silence.02': {
         ja: "周りの出方を伺うだけで自ら推理を語らない{addr:target}の姿勢、潜伏する魔物の動きに見える。",
-        en: "Merely observing the discussion without sharing thy own reasoning, {addr:target}, looks like the conduct of a lurking beast."
+        en: "Merely observing the discussion without sharing thy own reasoning, {addr:target}, looks like the conduct of a lurking beast.",
+        zh: "{addr:target}只是在观察周围动向，却不主动分析，这种姿态看起来像是潜伏魔物的行为。", /* 要ネイティブ確認 */
+        ko: "주변의 눈치만 보며 스스로 추리를 말하지 않는 {addr:target}의 태도는 잠복한 마물의 움직임처럼 보인다.", /* 要ネイティブ確認 */
+        fr: "Se contenter d'observer les autres sans partager son propre raisonnement, {addr:target}, ressemble au comportement d'une créature tapie dans l'ombre." /* 要ネイティブ確認 */
       },
       'accuse.silence.03': {
         ja: "{addr:target}、沈黙でやり過ごそうとしても無駄だ。今こそ村のために見解を示してくれ。",
-        en: "{addr:target}, staying silent will not save thee. Step forward now and state thy view for the village."
+        en: "{addr:target}, staying silent will not save thee. Step forward now and state thy view for the village.",
+        zh: "{addr:target}，试图用沉默蒙混过关是没用的。现在正是为了村子，说出你的见解的时候。", /* 要ネイティブ確認 */
+        ko: "{addr:target}, 침묵으로 넘어가려 해도 소용없다. 지금이야말로 마을을 위해 의견을 밝혀 주게.", /* 要ネイティブ確認 */
+        fr: "{addr:target}, le silence ne te sauvera pas. Avance et exprime ton point de vue pour le village, maintenant." /* 要ネイティブ確認 */
       },
       'accuse.silence.04': {
         ja: "寡黙を決め込む{addr:target}が気になる。村人なら怪しいと思う人物くらい挙げられるはずだ。",
-        en: "{addr:target}'s silence troubles me. An innocent villager should at least be able to name a suspect."
+        en: "{addr:target}'s silence troubles me. An innocent villager should at least be able to name a suspect.",
+        zh: "{addr:target}的一味沉默让我在意。如果是村人的话，至少能说出觉得可疑的人吧。", /* 要ネイティブ確認 */
+        ko: "과묵을 유지하는 {addr:target}이 신경 쓰인다. 마을 사람이라면 수상하다고 생각하는 인물 정도는 말할 수 있을 텐데.", /* 要ネイティブ確認 */
+        fr: "Le silence persistant de {addr:target} m'inquiète. Un villageois innocent devrait au moins pouvoir nommer un suspect." /* 要ネイティブ確認 */
       },
       'accuse.contradiction.01': {
         ja: "{evidence}。直前の発言と食い違っているぞ、{addr:target}。意見を変えた明確な根拠は何だ？",
-        en: "{evidence}. Thy words clash with thy previous stance, {addr:target}. What prompted this sudden change?"
+        en: "{evidence}. Thy words clash with thy previous stance, {addr:target}. What prompted this sudden change?",
+        zh: "{evidence}。与前一发言存在矛盾，{addr:target}。改变意见的明确理由是什么？", /* 要ネイティブ確認 */
+        ko: "{evidence}. 직전 발언과 모순된다, {addr:target}. 의견을 바꾼 명확한 근거가 무엇인가?", /* 要ネイティブ確認 */
+        fr: "{evidence}. Tes paroles contredisent ta position précédente, {addr:target}. Qu'est-ce qui a motivé ce changement soudain ?" /* 要ネイティブ確認 */
       },
       'accuse.contradiction.02': {
         ja: "状況に応じて発言を変えている{addr:target}の言動は不自然だ。何のための意見変更なのか教えてほしい。",
-        en: "I find it unnatural how {addr:target} alters statements to fit the situation. Tell us the reason for it."
+        en: "I find it unnatural how {addr:target} alters statements to fit the situation. Tell us the reason for it.",
+        zh: "{addr:target}根据情况改变发言的言行不自然。请告诉我们改变意见的理由是什么。", /* 要ネイティブ確認 */
+        ko: "상황에 따라 발언을 바꾸는 {addr:target}의 언행은 부자연스럽다. 왜 의견을 변경했는지 알려 주게.", /* 要ネイティブ確認 */
+        fr: "Je trouve anormal que {addr:target} ajuste ses paroles en fonction de la situation. Dis-nous la raison de ce revirement." /* 要ネイティブ確認 */
       },
       'accuse.vote_flip.01': {
         ja: "{evidence}。直前で唐突に投票先を乗り換えた理由を説明してほしい、{addr:target}！",
-        en: "{evidence}. Explain why thou didst abruptly change thy vote target at the last moment, {addr:target}!"
+        en: "{evidence}. Explain why thou didst abruptly change thy vote target at the last moment, {addr:target}!",
+        zh: "{evidence}。请解释为何在最后关头突然改变了投票对象，{addr:target}！", /* 要ネイティブ確認 */
+        ko: "{evidence}. 직전에 갑자기 투표 대상을 바꾼 이유를 설명해 주게, {addr:target}!", /* 要ネイティブ確認 */
+        fr: "{evidence}. Explique pourquoi tu as abruptement changé de cible de vote à la dernière seconde, {addr:target} !" /* 要ネイティブ確認 */
       },
       'accuse.vote_flip.02': {
         ja: "土壇場で投票先を翻した{addr:target}の動き、誰かを救うための票操作ではないのか？",
-        en: "Did {addr:target} flip their vote at the final moment to steer away from a disguised ally?"
+        en: "Did {addr:target} flip their vote at the final moment to steer away from a disguised ally?",
+        zh: "{addr:target}在最后关头翻转投票对象的行为，难道不是为了拯救谁而进行的票数操控？", /* 要ネイティブ確認 */
+        ko: "막판에 투표 대상을 뒤집은 {addr:target}의 행동, 누군가를 구하기 위한 표 조작이 아닌가?", /* 要ネイティブ確認 */
+        fr: "{addr:target} a-t-il changé son vote à la dernière minute pour protéger un allié camouflé ?" /* 要ネイティブ確認 */
       },
       'accuse.statement_inconsistency.01': {
         ja: "{addr:target}の発言ログに違和感がある。言動の変遷と投票先の動きに不自然な偏りが見られるぞ。",
-        en: "There is clear discordance in the statements of {addr:target}. Shifting words and votes are unnatural."
+        en: "There is clear discordance in the statements of {addr:target}. Shifting words and votes are unnatural.",
+        zh: "{addr:target}的发言记录让我感到违和。言行的变迁和投票对象的动向存在不自然的偏差。", /* 要ネイティブ確認 */
+        ko: "{addr:target}의 발언 로그에 위화감이 있다. 언행의 변화와 투표 대상의動き에 부자연스러운 편향이 보인다.", /* 要ネイティブ確認 */
+        fr: "Il y a une incohérence flagrante dans les déclarations de {addr:target}. Les changements de position et les votes sont anormaux." /* 要ネイティブ確認 */
       },
       'accuse.statement_inconsistency.02': {
         ja: "{addr:target}、他者を疑うばかりで具体的な事実が示されていない。その判断の根拠はどこにある？",
-        en: "{addr:target}, thou castest doubt on others without pointing to facts. Where is the ground for thy judgment?"
+        en: "{addr:target}, thou castest doubt on others without pointing to facts. Where is the ground for thy judgment?",
+        zh: "{addr:target}只是怀疑他人，却没有提出具体事实。你的判断依据在哪里？", /* 要ネイティブ確認 */
+        ko: "{addr:target}, 다른 사람을 의심하기만 하고 구체적인 사실이 제시되지 않았다. 그 판단의 근거는 어디에 있는가?", /* 要ネイティブ確認 */
+        fr: "{addr:target}, tu soupçonnes les autres sans jamais pointer de facts concrets. Sur quoi se fonde ton judgment ?" /* 要ネイティブ確認 */
       },
-
-      // ------------------------------------------------------------
-      // 2. inquiry (質問型・意見要求型: 最低8種)
-      // ------------------------------------------------------------
       'inquiry.seer_stance.01': {
         ja: "{addr:target}、賢者が2人並び立っている現状について、どちらの占い結果をより信頼すべきだと考えている？",
-        en: "{addr:target}, with two Sages standing, which divination result dost thou place greater trust in?"
+        en: "{addr:target}, with two Sages standing, which divination result dost thou place greater trust in?",
+        zh: "{addr:target}，关于目前有两位预言家并立的现状，你认为哪一方的占卜结果更值得信任？", /* 要ネイティブ確認 */
+        ko: "{addr:target}, 현자가 2명 나란히 서 있는 현재 상황에 대해, 어느 쪽의 점괘 결과를 더 신뢰해야 한다고 생각하는가?", /* 要ネイティブ確認 */
+        fr: "{addr:target}, face à la présence de deux Voyants, quelle révélation de divination juges-tu la plus digne de confiance ?" /* 要ネイティブ確認 */
       },
       'inquiry.seer_stance.02': {
         ja: "{addr:target}の見解を聞かせてくれ。賢者COを行っている2人のうち、真と見ているのはどちらだ？",
-        en: "Tell us thy thought, {addr:target}. Between the two claiming Sage, which dost thou perceive as true?"
+        en: "Tell us thy thought, {addr:target}. Between the two claiming Sage, which dost thou perceive as true?",
+        zh: "请告诉我们你的看法，{addr:target}。在正在CO的两位预言家中，你认为哪位是真的？", /* 要ネイティブ確認 */
+        ko: "{addr:target}의 견해를 들려 주게. 현자CO를 행한 두 명 중, 진짜라고 보는 쪽은 어느 쪽인가?", /* 要ネイティブ確認 */
+        fr: "Dis-nous ta pensée, {addr:target}. Entre les deux prétendants au rôle de Voyant, lequel perçois-tu comme le vrai ?" /* 要ネイティブ確認 */
       },
       'inquiry.seer_stance.03': {
         ja: "{addr:target}、対抗賢者が出ている盤面だが、そなたはどちらの主張を支持する方針だ？",
-        en: "{addr:target}, with rival Sages contesting, which claim dost thou intend to support?"
+        en: "{addr:target}, with rival Sages contesting, which claim dost thou intend to support?",
+        zh: "{addr:target}，目前有对立预言家出现，你打算支持哪一方的主张？", /* 要ネイティブ確認 */
+        ko: "{addr:target}, 대립하는 현자가 나온 판세인데, 그대는 어느 쪽의 주장을 지지할 방침인가?", /* 要ネイティブ確認 */
+        fr: "{addr:target}, face à des Voyants rivaux, quelle déclaration as-tu l'intention de soutenir ?" /* 要ネイティブ確認 */
       },
       'inquiry.reason_request.01': {
         ja: "{addr:target}、今の盤面で最も怪しいと睨んでいる人物と、その判断に至った客観的な根拠を聞かせてほしい。",
-        en: "{addr:target}, tell us who thou suspectest most in this assembly, and the objective evidence behind it."
+        en: "{addr:target}, tell us who thou suspectest most in this assembly, and the objective evidence behind it.",
+        zh: "{addr:target}，请告诉我们你在目前局势中最怀疑的人物，以及得出该判断的客观根据。", /* 要ネイティブ確認 */
+        ko: "{addr:target}, 지금 판세에서 가장 의심스럽다고 보는 인물과, 그 판단에 이른 객관적인 근거를 들려 주게.", /* 要ネイティブ確認 */
+        fr: "{addr:target}, dis-nous qui tu suspectes le plus dans cette assemblée, et les preuves objectives qui sous-tendent ce jugement." /* 要ネイティブ確認 */
       },
       'inquiry.reason_request.02': {
         ja: "{addr:target}、その人物を疑う理由をもう少し具体的に説明してくれないか？判断の材料を共有してほしい。",
-        en: "{addr:target}, couldst thou explain more concretely thy reason for doubting that person?"
+        en: "{addr:target}, couldst thou explain more concretely thy reason for doubting that person?",
+        zh: "{addr:target}，能否更具体地说明你怀疑那个人的理由？请分享判断依据。", /* 要ネイティブ確認 */
+        ko: "{addr:target}, 그 사람을 의심하는 이유를 좀 더 구체적으로 설명해 줄 수 없겠는가? 판단의 재료를 공유해 주게.", /* 要ネイティブ確認 */
+        fr: "{addr:target}, pourrais-tu expliquer plus concrètement ta raison de douter de cette personne ?" /* 要ネイティブ確認 */
       },
       'inquiry.reason_request.03': {
         ja: "{addr:target}、そなたが注視している人物は誰だ？不自然だと感じた言動があれば教えてくれ。",
-        en: "{addr:target}, who art thou observing most closely? Share any conduct thou felt was unnatural."
+        en: "{addr:target}, who art thou observing most closely? Share any conduct thou felt was unnatural.",
+        zh: "{addr:target}，你最在关注的人是谁？如果有什么感觉不自然的言行，请告诉我们。", /* 要ネイティブ確認 */
+        ko: "{addr:target}, 그대가 주목하고 있는 인물은 누구인가? 부자연스럽다고 느낀 언행이 있으면 알려 주게.", /* 要ネイティブ確認 */
+        fr: "{addr:target}, qui observes-tu le plus attentivement ? Partage tout comportement que tu as trouvé anormal." /* 要ネイティブ確認 */
       },
       'inquiry.general_view.01': {
         ja: "{addr:target}、これまでの議論の流れを見て、何か引っかかる点や不自然に思えた言動はなかったか？",
-        en: "{addr:target}, looking upon the discussion thus far, hast thou noticed any suspicious conduct?"
+        en: "{addr:target}, looking upon the discussion thus far, hast thou noticed any suspicious conduct?",
+        zh: "{addr:target}，看了这么久的讨论流程，有没有什么让你觉得有疑问或不自然的言行？", /* 要ネイティブ確認 */
+        ko: "{addr:target}, 지금까지의 의론 흐름을 보아서, 뭔가 걸리는 점이나 부자연스럽게 느낀 언행은 없었는가?", /* 要ネイティブ確認 */
+        fr: "{addr:target}, en observant les débats jusqu'à présent, as-tu remarqué un comportement suspect ou inhabituel ?" /* 要ネイティブ確認 */
       },
       'inquiry.general_view.02': {
         ja: "{addr:target}、本日の処刑先を決定するにあたり、最も重視すべきファクトは何だと考えている？",
-        en: "{addr:target}, what fact dost thou consider paramount when deciding whom to execute this day?"
+        en: "{addr:target}, what fact dost thou consider paramount when deciding whom to execute this day?",
+        zh: "{addr:target}，在决定今日的处决对象时，你认为最应该重视的事实是什么？", /* 要ネイティブ確認 */
+        ko: "{addr:target}, 오늘의 처형 대상을 결정하는 데 있어서, 가장 중시해야 할 사실은 무엇이라고 생각하는가?", /* 要ネイティブ確認 */
+        fr: "{addr:target}, quel fait considères-tu comme primordial pour décider qui exécuter ce jour ?" /* 要ネイティブ確認 */
       },
-
-      // ------------------------------------------------------------
-      // 3. contest (役職対抗の追及・真偽精査)
-      // ------------------------------------------------------------
       'contest.co_conflict.01': {
         ja: "真の賢者は{self}だ。{addr:target}の偽りの名乗りに惑わされてはならない。村を誤った判定で滅ぼす気か！",
-        en: "I alone am the true Sage. Be not deceived by the false claim of {addr:target}!"
+        en: "I alone am the true Sage. Be not deceived by the false claim of {addr:target}!",
+        zh: "真正的预言家是我！不要被{addr:target}虚假的身份迷惑。你们想用错误的判定让村庄覆灭吗！", /* 要ネイティブ確認 */
+        ko: "진정한 현자는 {self}다! {addr:target}의 거짓 신고에 현혹되지 말라!", /* 要ネイティブ確認 */
+        fr: "Je suis le seul vrai Voyant. Ne vous laissez pas tromper par la fausse déclaration de {addr:target} !" /* 要ネイティブ確認 */
       },
       'contest.co_conflict.02': {
         ja: "{addr:target}の占い結果の出し方は不自然だ。対抗者として、その鑑定の綻びを徹底的に追及する。",
-        en: "The manner in which {addr:target} presents divination is unnatural. As true rival, I shall dismantle those flaws."
+        en: "The manner in which {addr:target} presents divination is unnatural. As true rival, I shall dismantle those flaws.",
+        zh: "{addr:target}的占卜结果提出方式很不自然。作为对立者，我要彻底追究其判定的漏洞。", /* 要ネイティブ確認 */
+        ko: "{addr:target}의 점괘 결과를 제시하는 방식이 부자연스럽다. 대립자로서, 그 감정의 허점을 철저히 추궁하겠다.", /* 要ネイティブ確認 */
+        fr: "La façon dont {addr:target} présente ses divinations est anormale. En tant que rival, je vais démanteler ces failles." /* 要ネイティブ確認 */
       },
       'contest.co_conflict.03': {
         ja: "賢者が2人出ている以上、一方は確実に魔物の騙りだ。{addr:target}の言動との食い違いを検証しよう。",
-        en: "With two claiming Sage, one is surely an impostor. Scrutinizing {addr:target}'s words will reveal the truth."
+        en: "With two claiming Sage, one is surely an impostor. Scrutinizing {addr:target}'s words will reveal the truth.",
+        zh: "既然有两位预言家，其中一人必然是魔物的伪装。让我们来验证与{addr:target}的言行的矛盾之处。", /* 要ネイティブ確認 */
+        ko: "현자가 2명 나온 이상, 한 명은 반드시 마물의 사칭이다. {addr:target}의 언행과의 모순을 검증하자.", /* 要ネイティブ確認 */
+        fr: "Avec deux prétendants au titre de Voyant, l'un est forcément un imposteur. Examiner les contradictions de {addr:target} révélera la vérité." /* 要ネイティブ確認 */
       },
       'contest.co_conflict.04': {
         ja: "{addr:target}、後出しで都合のいい結果ばかり並べている。真の賢者として断じて看過できない。",
-        en: "{addr:target}, thy divinations are convenient afterthoughts. As true Sage, I shall not tolerate it."
+        en: "{addr:target}, thy divinations are convenient afterthoughts. As true Sage, I shall not tolerate it.",
+        zh: "{addr:target}，只是事后报告出各种方便的结果。作为真正的预言家，绝对无法坐视不理。", /* 要ネイティブ確認 */
+        ko: "{addr:target}, 뒤늦게 편리한 결과만 늘어놓고 있다. 진정한 현자로서 절대 묵과할 수 없다.", /* 要ネイティブ確認 */
+        fr: "The divinations of {addr:target} are convenient afterthoughts. As true Sage, I shall not tolerate it." /* 要ネイティブ確認 */
       },
-      // 第三者による真偽精査
       'contest.third_party_seer.different_targets': {
         ja: "賢者COの2人は互いに別の人物を占っている。それぞれの占い理由の説得力を比較すべきだ。",
-        en: "Both Sages have inspected different individuals. We must weigh the plausibility of their respective reasons."
+        en: "Both Sages have inspected different individuals. We must weigh the plausibility of their respective reasons.",
+        zh: "两位预言家CO者各自占卜的是不同的人。应当比较各自的占卜理由的说服力。", /* 要ネイティブ確認 */
+        ko: "현자CO의 두 명은 서로 다른 인물을 점쳤다. 각각의 점괘 이유의 설득력을 비교해야 한다.", /* 要ネイティブ確認 */
+        fr: "Les deux Voyants ont inspecté des individus différents. Nous devons comparer la plausibilité de leurs raisons respectives." /* 要ネイティブ確認 */
       },
       'contest.third_party_seer.result_conflict': {
         ja: "{evidence}。同一の人物に対して白と黒が食い違っている以上、どちらか一方は確実に嘘をついている。",
-        en: "{evidence}. Since their results for the same person clash between human and monster, one is unequivocally lying."
+        en: "{evidence}. Since their results for the same person clash between human and monster, one is unequivocally lying.",
+        zh: "{evidence}。对同一人物给出了白与黑两个相矛盾的结果，意味着其中一方必然在说谎。", /* 要ネイティブ確認 */
+        ko: "{evidence}. 같은 인물에 대해 흑과 백이 엇갈리는 이상, 어느 한쪽은 반드시 거짓말을 하고 있다.", /* 要ネイティブ確認 */
+        fr: "{evidence}. Puisque leurs résultats pour la même personne divergent entre humain et monstre, l'un d'eux ment indubitablement." /* 要ネイティブ確認 */
       },
       'contest.third_party_seer.co_order_compare': {
         ja: "{evidence}。名乗りの順番と発言の流れから、どちらに真の賢者としての確からしさがあるか見極めたい。",
-        en: "{evidence}. From the timing of declaration, let us discern which bears the mark of the true Sage."
+        en: "{evidence}. From the timing of declaration, let us discern which bears the mark of the true Sage.",
+        zh: "{evidence}。从报告的顺序和发言流程来看，我想判断哪一方更具真正预言家的可信度。", /* 要ネイティブ確認 */
+        ko: "{evidence}. 신고 순서와 발언 흐름으로부터, 어느 쪽이 진정한 현자로서의 확실성이 있는지 판별하고 싶다.", /* 要ネイティブ確認 */
+        fr: "{evidence}. D'après le moment de la déclaration, déterminons lequel porte la marque du vrai Voyant." /* 要ネイティブ確認 */
       },
       'contest.third_party_seer.general_compare': {
         ja: "賢者COが複数出ている現状、安易な盲信は命取りだ。出された判定の意図と背景を冷静に照らし合わせよう。",
-        en: "With multiple Sages declared, blind trust is lethal. Let us calmly compare their intents and backgrounds."
+        en: "With multiple Sages declared, blind trust is lethal. Let us calmly compare their intents and backgrounds.",
+        zh: "目前有多位预言家CO，轻信任何一方都可能致命。让我们冷静地对比各自提出判定的意图和背景。", /* 要ネイティブ確認 */
+        ko: "현자CO가 여럿 나온 현재, 맹목적인 신뢰는 치명적이다. 나온 판정의 의도와 배경을 냉정하게 대조하자.", /* 要ネイティブ確認 */
+        fr: "Avec plusieurs Voyants déclarés, la confiance aveugle est mortelle. Comparons calmement leurs intentions et contextes." /* 要ネイティブ確認 */
       },
-
-      // ------------------------------------------------------------
-      // 4. scenario (盤面推理: deriveScenarios 連動: 最低8種)
-      // ------------------------------------------------------------
       'scenario.busted_wolves_over': {
         ja: "{evidence}。数が合わない。このシナリオは論理的に破綻している。",
-        en: "{evidence}. The numbers do not add up. This scenario is logically impossible."
+        en: "{evidence}. The numbers do not add up. This scenario is logically impossible.",
+        zh: "{evidence}。数字对不上。这个场景在逻辑上根本不成立。", /* 要ネイティブ確認 */
+        ko: "{evidence}. 숫자가 맞지 않는다. 이 시나리오는 논리적으로 성립하지 않는다.", /* 要ネイティブ確認 */
+        fr: "{evidence}. Les chiffres ne concordent pas. Ce scénario est logiquement impossible." /* 要ネイティブ確認 */
       },
       'scenario.busted_inference': {
         ja: "{evidence}。この仮定だと魔物の定数を超えてしまう。したがって{addr:target}は偽物と見るべきだ。",
-        en: "{evidence}. Under this premise, the monster count exceeds the village capacity. Thus {addr:target} must be false."
+        en: "{evidence}. Under this premise, the monster count exceeds the village capacity. Thus {addr:target} must be false.",
+        zh: "{evidence}。如果成立这个假设，魔物的定员就会超标。因此{addr:target}应该被视为伪装者。", /* 要ネイティブ確認 */
+        ko: "{evidence}. 이 가정 하에서는 마물의 정원을 초과하게 된다. 따라서 {addr:target}은 가짜로 봐야 한다.", /* 要ネイティブ確認 */
+        fr: "{evidence}. Cette hypothèse dépasse la capacité des monstres du village. Ainsi, {addr:target} doit être le faux." /* 要ネイティブ確認 */
       },
       'scenario.deduced_true': {
         ja: "盤面の人数配分を照合した結果、{addr:target}の証言を真とする筋が最も整合する。論理的に見て、こちらを信用するのが妥当だ。",
-        en: "Checking the capacity distribution, {addr:target}'s testimony is the most consistent. It is reasonable to trust this side."
+        en: "Checking the capacity distribution, {addr:target}'s testimony is the most consistent. It is reasonable to trust this side.",
+        zh: "核对了盘面的人数配比后，以{addr:target}的证言为真的推理最为自洽。从逻辑上看，信任这一边是合理的。", /* 要ネイティブ確認 */
+        ko: "판세의 인수 배분을 대조한 결과, {addr:target}의 증언을 진실로 보는 추론이 가장 정합하다. 논리적으로 볼 때, 이쪽을 신뢰하는 것이 타당하다.", /* 要ネイティブ確認 */
+        fr: "En vérifiant la répartition des capacités, le témoignage de {addr:target} est le plus cohérent. Il est raisonnable de faire confiance à cette partie." /* 要ネイティブ確認 */
       },
       'scenario.agree.01': {
         ja: "その盤面計算は正しい。魔物の人数制約を考えれば、確かにその線しか残らないな。",
-        en: "That capacity calculation is sound. Considering the monster count limit, only that path remains."
+        en: "That capacity calculation is sound. Considering the monster count limit, only that path remains.",
+        zh: "这个盘面计算是正确的。考虑到魔物的人数限制，确实只剩下那条线了。", /* 要ネイティブ確認 */
+        ko: "그 판세 계산은 맞다. 마물의 인원 제약을 고려하면, 확실히 그 선만 남는다.", /* 要ネイティブ確認 */
+        fr: "Ce calcul de capacité est exact. Étant donné la limite du nombre de monstres, seule cette voie reste." /* 要ネイティブ確認 */
       },
       'scenario.agree.02': {
         ja: "まったく同じ見立てだ。整合する推理に乗って議論を前に進めよう。",
-        en: "Exactly my read as well. Let us advance the discussion along the consistent line."
+        en: "Exactly my read as well. Let us advance the discussion along the consistent line.",
+        zh: "与我的看法完全一致。按照这个自洽的推理，推进讨论吧。", /* 要ネイティブ確認 */
+        ko: "완전히 같은 견해다. 정합하는 추리를 따라서 의론을 앞으로 진행하자.", /* 要ネイティブ確認 */
+        fr: "C'est exactement ce que je pense. Avançons le débat selon cette ligne cohérente." /* 要ネイティブ確認 */
       },
       'scenario.question.01': {
         ja: "その数の計算、もし魔教徒が潜んでいた場合でも同じ結論になるのか？念のため確認したい。",
-        en: "Does that numerical deduction hold even if a cultist is lurking among us? I wish to be certain."
+        en: "Does that numerical deduction hold even if a cultist is lurking among us? I wish to be certain.",
+        zh: "这个数字计算，如果有狂教徒潜伏的话，结论还是一样吗？想确认一下以防万一。", /* 要ネイティブ確認 */
+        ko: "그 수의 계산, 만약 마교도가 잠복하고 있었을 경우에도 같은 결론이 되는가? 확인해 두고 싶다.", /* 要ネイティブ確認 */
+        fr: "Cette déduction numérique tient-elle même si un Cultiste se cache parmi nous ? Je souhaite m'en assurer." /* 要ネイティブ確認 */
       },
       'scenario.doubt.01': {
         ja: "理屈はわかるが、まだ何か見落としている前提はないか？別の可能性も一度洗い出しておきたい。",
-        en: "The logic is sound, but have we overlooked any premise? I would examine any alternative possibilities."
+        en: "The logic is sound, but have we overlooked any premise? I would examine any alternative possibilities.",
+        zh: "道理是明白了，但还有什么被忽视的前提吗？也想先列出一下其他可能性。", /* 要ネイティブ確認 */
+        ko: "논리는 이해하지만, 아직 뭔가 간과하고 있는 전제는 없는가? 다른 가능성도 한 번 살펴보고 싶다.", /* 要ネイティブ確認 */
+        fr: "La logique est solide, mais avons-nous négligé une prémisse ? J'aimerais examiner d'autres possibilités." /* 要ネイティブ確認 */
       },
       'scenario.neutral_wait': {
         ja: "現在の公開情報だけではまだどちらのシナリオも成立しうる。安易な決めつけは避け、次の結果を待ちたい。",
-        en: "With currently revealed intel, both scenarios remain possible. Let us avoid hasty assumptions."
+        en: "With currently revealed intel, both scenarios remain possible. Let us avoid hasty assumptions.",
+        zh: "仅凭目前公开的信息，两种场景都还有可能成立。暂时避免轻率的断定，等待下一个结果。", /* 要ネイティブ確認 */
+        ko: "현재 공개된 정보만으로는 아직 어느 시나리오도 성립할 수 있다. 섣부른 단정은 피하고, 다음 결과를 기다리고 싶다.", /* 要ネイティブ確認 */
+        fr: "Avec les informations actuellement révélées, les deux scénarios restent possibles. Évitons les conclusions hâtives." /* 要ネイティブ確認 */
       },
-
-      // ------------------------------------------------------------
-      // 4b. scenario (処刑提案型: deriveScenarios 連動)
-      // ------------------------------------------------------------
       'scenario.execute_proposal.01': {
         ja: "{addr:target}の主張が論理的に成立しないなら、今日の処刑先はそこで決まりではないか。",
-        en: "If {addr:target}'s claim is logically untenable, should today's execution not fall there?"
+        en: "If {addr:target}'s claim is logically untenable, should today's execution not fall there?",
+        zh: "如果{addr:target}的主张在逻辑上根本站不住脚，那今日的处决不就已经决定了吗。", /* 要ネイティブ確認 */
+        ko: "{addr:target}의 주장이 논리적으로 성립하지 않는다면, 오늘의 처형 대상은 거기서 결정되는 거 아닌가.", /* 要ネイティブ確認 */
+        fr: "Si la théorie de {addr:target} est logiquement intenable, l'exécution de ce jour ne devrait-elle pas tomber sur lui ?" /* 要ネイティブ確認 */
       },
       'scenario.execute_proposal.02': {
         ja: "盤面の計算と照合した結果が一致している以上、{addr:target}を本日の処刑候補として挙げたい。",
-        en: "Since the board calculation confirms the inconsistency, I nominate {addr:target} as today's execution candidate."
+        en: "Since the board calculation confirms the inconsistency, I nominate {addr:target} as today's execution candidate.",
+        zh: "既然盘面计算与核对结果一致，就提议将{addr:target}作为今日的处决候选人。", /* 要ネイティブ確認 */
+        ko: "판세 계산과 대조 결과가 일치하는 이상, {addr:target}을 오늘의 처형 후보로 올리고 싶다.", /* 要ネイティブ確認 */
+        fr: "Puisque le calcul confirme l'incohérence, je nomme {addr:target} comme candidat à l'exécution aujourd'hui." /* 要ネイティブ確認 */
       },
       'scenario.execute_proposal.03': {
         ja: "ここまで数字が合わないなら、議論を長引かせても答えは変わらない。{addr:target}への処刑を提案する。",
-        en: "With numbers this misaligned, prolonging the debate changes nothing. I propose execution of {addr:target}."
+        en: "With numbers this misaligned, prolonging the debate changes nothing. I propose execution of {addr:target}.",
+        zh: "数字如此不吻合，就算把讨论拖长答案也不会变。提议对{addr:target}执行处决。", /* 要ネイティブ確認 */
+        ko: "이토록 숫자가 맞지 않는다면, 의론을 길게 끌어도 답은 변하지 않는다. {addr:target}의 처형을 제안한다.", /* 要ネイティブ確認 */
+        fr: "Avec des chiffres aussi désalignés, prolonger le débat ne changera rien. Je propose l'exécution de {addr:target}." /* 要ネイティブ確認 */
       },
       'scenario.execute_proposal.04': {
         ja: "論理的に残るシナリオは限られている。今日は{addr:target}を処刑し、明日の盤面を確認しよう。",
-        en: "The remaining logical scenarios are few. Let us execute {addr:target} today and confirm the board tomorrow."
+        en: "The remaining logical scenarios are few. Let us execute {addr:target} today and confirm the board tomorrow.",
+        zh: "在逻辑上剩下的场景很有限。今日处决{addr:target}，明日确认盘面吧。", /* 要ネイティブ確認 */
+        ko: "논리적으로 남은 시나리오는 한정되어 있다. 오늘은 {addr:target}을 처형하고, 내일의 판세를 확인하자.", /* 要ネイティブ確認 */
+        fr: "Les scénarios logiques restants sont peu nombreux. Exécutons {addr:target} aujourd'hui et confirmons la situation demain." /* 要ネイティブ確認 */
       },
-
-      // ------------------------------------------------------------
-      // 4c. scenario (追加の疑問・懐疑型)
-      // ------------------------------------------------------------
       'scenario.question.02': {
         ja: "処刑後の役職が公開されていない場合は、盤面の仮定が変わってくる。その点も考慮しているか？",
-        en: "If the executed role was not revealed, the board premise shifts. Hast thou accounted for that?"
+        en: "If the executed role was not revealed, the board premise shifts. Hast thou accounted for that?",
+        zh: "如果处决后的役职没有公开，盘面的假设就会改变。有考虑到这一点吗？", /* 要ネイティブ確認 */
+        ko: "처형 후의 역할이 공개되지 않은 경우는, 판세의 가정이 달라진다. 그 점도 고려하고 있는가?", /* 要ネイティブ確認 */
+        fr: "Si le rôle de l'exécuté n'a pas été révélé, la prémisse du tableau change. En as-tu tenu compte ?" /* 要ネイティブ確認 */
       },
       'scenario.question.03': {
         ja: "賢者CO者が死亡した場合のシナリオも念頭に置く必要がある。その盤面での計算はどう変わる？",
-        en: "We must also consider scenarios where a Sage claimant has died. How does the calculation shift?"
+        en: "We must also consider scenarios where a Sage claimant has died. How does the calculation shift?",
+        zh: "也有必要将预言家CO者死亡时的场景纳入考量。那种盘面下的计算会如何变化？", /* 要ネイティブ確認 */
+        ko: "현자CO자가 사망한 경우의 시나리오도 염두에 둘 필요가 있다. 그 판세에서의 계산은 어떻게 달라지는가?", /* 要ネイティブ確認 */
+        fr: "Nous devons aussi envisager les scénarios où un prétendant Voyant est mort. Comment le calcul change-t-il ?" /* 要ネイティブ確認 */
       },
       'scenario.doubt.02': {
         ja: "計算の前提は正しいか？公開されていない役職の可能性が抜けていないか確認したい。",
-        en: "Is the premise sound? I wish to verify no unrevealed role possibility has been overlooked."
+        en: "Is the premise sound? I wish to verify no unrevealed role possibility has been overlooked.",
+        zh: "计算前提是否正确？想确认没有遗漏未公开角色的可能性。", /* 要ネイティブ確認 */
+        ko: "계산의 전제는 맞는가? 공개되지 않은 역할의 가능성이 빠져있지 않은지 확인하고 싶다.", /* 要ネイティブ確認 */
+        fr: "La prémisse est-elle solide ? Je souhaite vérifier qu'aucune possibilité de rôle non révélé n'a été négligée." /* 要ネイティブ確認 */
       },
       'scenario.doubt.03': {
         ja: "確かに整合はしているが、魔教徒が動いた場合に計算が変わる余地はないか？",
-        en: "It is consistent, but could the numbers shift if a cultist acted in a way we have not accounted for?"
+        en: "It is consistent, but could the numbers shift if a cultist acted in a way we have not accounted for?",
+        zh: "虽然确实自洽，但如果狂教徒有所行动，计算有没有可能发生变化的余地？", /* 要ネイティブ確認 */
+        ko: "정합하긴 하지만, 마교도가 움직인 경우에 계산이 바뀔 여지는 없는가?", /* 要ネイティブ確認 */
+        fr: "C'est cohérent, mais les chiffres pourraient-ils changer si un Cultiste a agi d'une façon qu'on n'a pas prise en compte ?" /* 要ネイティブ確認 */
       },
-
-      // ------------------------------------------------------------
-      // 6a. answer (賢者CO者専用: 自分こそ真の賢者と主張)
-      // ------------------------------------------------------------
       'answer.seer_stance.self_is_true.01': {
         ja: "真の賢者は私だ。{evidence}がその証拠だ。対抗者の主張こそを精査してほしい。",
-        en: "I am the true Sage. {evidence} is the proof. I urge scrutiny of the rival's claim instead."
+        en: "I am the true Sage. {evidence} is the proof. I urge scrutiny of the rival's claim instead.",
+        zh: "真正的预言家是我。{evidence}就是证据。请仔细审查对立者的主张。", /* 要ネイティブ確認 */
+        ko: "진정한 현자는 나다. {evidence}가 그 증거다. 대립자의 주장이야말로 정사해 주게.", /* 要ネイティブ確認 */
+        fr: "Je suis le vrai Voyant. {evidence} en est la preuve. J'exhorte à examiner la déclaration du rival." /* 要ネイティブ確認 */
       },
       'answer.seer_stance.self_is_true.02': {
         ja: "私の占い結果は事実だ。{addr:target}が偽者である以上、私の判定を信用してほしい。",
-        en: "My divination is fact. Since {addr:target} is the impostor, I ask that my reading be trusted."
+        en: "My divination is fact. Since {addr:target} is the impostor, I ask that my reading be trusted.",
+        zh: "我的占卜结果是事实。既然{addr:target}是伪装者，请信任我的判定。", /* 要ネイティブ確認 */
+        ko: "나의 점괘 결과는 사실이다. {addr:target}이 가짜인 이상, 나의 판정을 신뢰해 주게.", /* 要ネイティブ確認 */
+        fr: "Ma divination est exacte. Puisque {addr:target} est l'imposteur, je demande que ma lecture soit acceptée." /* 要ネイティブ確認 */
       },
       'answer.seer_stance.self_is_true.03': {
         ja: "{evidence}。対抗者の判定の出し方と一致しない部分がある。真の賢者として断言できる。",
-        en: "{evidence}. There are parts inconsistent with how the rival presents readings. I can state with certainty as the true Sage."
+        en: "{evidence}. There are parts inconsistent with how the rival presents readings. I can state with certainty as the true Sage.",
+        zh: "{evidence}。与对立者的判定提出方式存在不一致的地方。作为真正的预言家，可以断言。", /* 要ネイティブ確認 */
+        ko: "{evidence}. 대립자의 판정 제출 방식과 일치하지 않는 부분이 있다. 진정한 현자로서 단언할 수 있다.", /* 要ネイティブ確認 */
+        fr: "{evidence}. Il y a des incohérences avec la façon dont le rival présente ses résultats. Je l'affirme en tant que vrai Voyant." /* 要ネイティブ確認 */
       },
       'answer.seer_stance.self_is_true.04': {
         ja: "信じるべき賢者は私だ。{addr:target}の後出し判定は、私の結果を否定するためだけに存在している。",
-        en: "The Sage to trust is me. {addr:target}'s late-declared result exists solely to negate my reading."
+        en: "The Sage to trust is me. {addr:target}'s late-declared result exists solely to negate my reading.",
+        zh: "应该相信的预言家是我。{addr:target}的后出判定只是为了否定我的结果而存在。", /* 要ネイティブ確認 */
+        ko: "믿어야 할 현자는 나다. {addr:target}의 뒤늦은 판정은 나의 결과를 부정하기 위해서만 존재한다.", /* 要ネイティブ確認 */
+        fr: "Le Voyant à croire, c'est moi. La révélation tardive de {addr:target} n'existe que pour nier ma lecture." /* 要ネイティブ確認 */
       },
-
-      // ------------------------------------------------------------
-      // 5. defend (弁明・反論: 強疑い・弱疑い・黒判定別: 最低8種)
-      // ------------------------------------------------------------
       'defend.black_rebuttal.01': {
         ja: "{self}は人間だ！{addr:target}の出した黒判定は明らかな偽りだ。村を騙そうとする偽者の証言に惑わされるな！",
-        en: "I am human! The monster judgment from {addr:target} is a blatant lie. Do not be fooled by an impostor!"
+        en: "I am human! The monster judgment from {addr:target} is a blatant lie. Do not be fooled by an impostor!",
+        zh: "{self}是人类！{addr:target}给出的黑色判定是明显的谎言。不要被试图欺骗村庄的伪装者的证言迷惑！", /* 要ネイティブ確認 */
+        ko: "{self}는 인간이다! {addr:target}이 내린 흑 판정은 명백한 거짓이다. 마을을 속이려는 가짜의 증언에 현혹되지 말라!", /* 要ネイティブ確認 */
+        fr: "Je suis humain ! Le jugement de monstre rendu par {addr:target} est un mensonge flagrant. Ne vous laissez pas tromper par un imposteur !" /* 要ネイティブ確認 */
       },
       'defend.black_rebuttal.02': {
         ja: "出鱈目を言うな、{addr:target}！{self}が魔物であるはずがない。本物の賢者なら決してそのような判定は出ない！",
-        en: "Speak no falsehood, {addr:target}! I cannot be a beast. A true Sage would never give such a reading!"
+        en: "Speak no falsehood, {addr:target}! I cannot be a beast. A true Sage would never give such a reading!",
+        zh: "别乱说话，{addr:target}！{self}怎么可能是魔物。真正的预言家绝对不会给出那样的判定！", /* 要ネイティブ確認 */
+        ko: "헛소리 하지 마라, {addr:target}! {self}가 마물일 리가 없다. 진정한 현자라면 절대 그런 판정을 내리지 않는다!", /* 要ネイティブ確認 */
+        fr: "Ne dis pas de bêtises, {addr:target} ! Je ne peux pas être une créature. Un vrai Voyant ne donnerait jamais un tel résultat !" /* 要ネイティブ確認 */
       },
       'defend.strong_accuse.01': {
         ja: "{addr:target}、身に覚えのない言いがかりはやめてくれ！{self}を処刑すれば無辜の民を失うことになるぞ。",
-        en: "{addr:target}, cease these groundless allegations! Executing me shall rob the village of an innocent life."
+        en: "{addr:target}, cease these groundless allegations! Executing me shall rob the village of an innocent life.",
+        zh: "{addr:target}，请停止毫无根据的指控！处决{self}将会让村庄失去一个无辜的人。", /* 要ネイティブ確認 */
+        ko: "{addr:target}, 근거 없는 억측은 그만해 주게! {self}를 처형하면 무고한 사람을 잃게 된다.", /* 要ネイティブ確認 */
+        fr: "{addr:target}, cesse ces allégations sans fondement ! Exécuter {self} privera le village d'une vie innocente." /* 要ネイティブ確認 */
       },
       'defend.strong_accuse.02': {
         ja: "{addr:target}、恐慌に任せて{self}を疑うのは筋違いだ。今追及すべき真の魔物は他にいるはずだ！",
-        en: "{addr:target}, doubting me in panic is misguided. The true beast to be executed lies elsewhere!"
+        en: "{addr:target}, doubting me in panic is misguided. The true beast to be executed lies elsewhere!",
+        zh: "{addr:target}，在恐慌的驱使下怀疑{self}是本末倒置。真正应该追究的魔物应该在别处！", /* 要ネイティブ確認 */
+        ko: "{addr:target}, 공황 속에서 {self}를 의심하는 것은 사리에 맞지 않는다. 지금 추궁해야 할 진정한 마물은 다른 곳에 있을 것이다!", /* 要ネイティブ確認 */
+        fr: "{addr:target}, douter de {self} dans la panique est une erreur de jugement. La vraie créature à exécuter se trouve ailleurs !" /* 要ネイティブ確認 */
       },
       'defend.calm_rebuttal.01': {
         ja: "{addr:target}の指摘には誤解がある。これまでの発言や投票行動を冷静に見直せば、白であるとわかるはずだ。",
-        en: "{addr:target} misinterprets my deed. Reviewing my words and votes calmly will show I am innocent."
+        en: "{addr:target} misinterprets my deed. Reviewing my words and votes calmly will show I am innocent.",
+        zh: "{addr:target}的指出存在误解。如果冷静地回顾一下此前的发言和投票行动，就会明白我是清白的。", /* 要ネイティブ確認 */
+        ko: "{addr:target}의 지적에는 오해가 있다. 지금까지의 발언과 투표 행동을 냉정하게 돌이켜 보면, 백이라는 걸 알 수 있을 것이다.", /* 要ネイティブ確認 */
+        fr: "{addr:target} m'interprète mal. Revoir calmement mes paroles et votes prouvera mon innocence." /* 要ネイティブ確認 */
       },
       'defend.calm_rebuttal.02': {
         ja: "疑われる理由は理解できるが、{self}の行動は村の勝利を目指した結果だ。私情で動いてはいない。",
-        en: "I see why suspicion fell, yet my deeds aim solely for the village's victory, not self-interest."
+        en: "I see why suspicion fell, yet my deeds aim solely for the village's victory, not self-interest.",
+        zh: "虽然理解被怀疑的理由，但{self}的行动是以谋求村庄胜利为目的的结果。并非出于私心。", /* 要ネイティブ確認 */
+        ko: "의심받는 이유는 이해할 수 있지만, {self}의 행동은 마을의 승리를 목표로 한 결과다. 사심으로 움직이지 않았다.", /* 要ネイティブ確認 */
+        fr: "Je comprends pourquoi les soupçons se posent, mais mes actions visaient uniquement la victoire du village, sans intérêt personnel." /* 要ネイティブ確認 */
       },
       'defend.calm_rebuttal.03': {
         ja: "{self}の推理に不審な点があると言うなら、具体的にどこが間違っているのかを教えてほしい。",
-        en: "If my reasoning seems flawed, tell me specifically which premise thou deemest in error."
+        en: "If my reasoning seems flawed, tell me specifically which premise thou deemest in error.",
+        zh: "如果说{self}的推理有什么可疑之处，请具体告诉我哪里出错了。", /* 要ネイティブ確認 */
+        ko: "{self}의 추리에 불심한 점이 있다면, 구체적으로 어디가 잘못되었는지 알려 주게.", /* 要ネイティブ確認 */
+        fr: "Si mon raisonnement te semble erroné, dis-moi précisément quelle prémisse tu estimes fausse." /* 要ネイティブ確認 */
       },
       'defend.calm_rebuttal.04': {
         ja: "短絡的な疑念で処刑先を決めるのは危険だ。{self}の潔白はこれからの議論でも証明してみせる。",
-        en: "Deciding execution on short-sighted doubt is perilous. My innocence shall be proven in upcoming debates."
+        en: "Deciding execution on short-sighted doubt is perilous. My innocence shall be proven in upcoming debates.",
+        zh: "以短浅的怀疑来决定处决对象是危险的。{self}的清白在之后的讨论中也会得到证明。", /* 要ネイティブ確認 */
+        ko: "단견적인 의혹으로 처형 대상을 결정하는 것은 위험하다. {self}의 결백은 앞으로의 의론에서도 증명해 보이겠다.", /* 要ネイティブ確認 */
+        fr: "Décider d'une exécution sur de simples soupçons est périlleux. Mon innocence sera prouvée dans les débats à venir." /* 要ネイティブ確認 */
       },
       'defend.scenario_rebuttal.01': {
         ja: "盤面を整理してほしい。{self}が魔物なら、賢者COしている者と合わせて魔物の数が合わなくなる。その結果は偽りだ。",
-        en: "Please check the board. If I were a beast, combined with the Sage claimant, the monster count would not add up. That judgment is false."
+        en: "Please check the board. If I were a beast, combined with the Sage claimant, the monster count would not add up. That judgment is false.",
+        zh: "请整理盘面。如果{self}是魔物，加上正在CO的人，魔物的数量就对不上了。那个结果是谎言。", /* 要ネイティブ確認 */
+        ko: "판세를 정리해 주게. {self}가 마물이라면, 현자CO하고 있는 자와 합쳐서 마물의 숫자가 맞지 않게 된다. 그 판정은 거짓이다.", /* 要ネイティブ確認 */
+        fr: "Vérifiez le tableau. Si j'étais un monstre, ajouté au prétendant Voyant, le décompte des monstres ne correspondrait pas. Ce jugement est faux." /* 要ネイティブ確認 */
       },
       'defend.scenario_rebuttal.02': {
         ja: "{self}を魔物と仮定すると、残りの生存者の中で辻褄が合わなくなる組み合わせが出る。もう一度盤面を確認してくれ。",
-        en: "If I am assumed to be a beast, inconsistencies appear in the remaining survivors. Please recheck the board."
+        en: "If I am assumed to be a beast, inconsistencies appear in the remaining survivors. Please recheck the board.",
+        zh: "如果假设{self}是魔物，剩余存活者中就会出现无法自洽的组合。请再次确认盘面。", /* 要ネイティブ確認 */
+        ko: "{self}를 마물이라고 가정하면, 나머지 생존자 중에서 앞뒤가 맞지 않는 조합이 생긴다. 다시 한번 판세를 확인해 주게.", /* 要ネイティブ確認 */
+        fr: "Si l'on présume que je suis un monstre, des incohérences apparaissent parmi les survivants restants. Revérifiez le tableau." /* 要ネイティブ確認 */
       },
-
-      // ------------------------------------------------------------
-      // 6. answer (質問への回答: サブタイプ別・最低8種)
-      // ------------------------------------------------------------
-      // (A) どちらの賢者を信じるか (answer.seer_stance.*)
       'answer.seer_stance.support_target': {
         ja: "{evidence}から見て、{self}は{addr:target}の主張のほうに理があると考えている。",
-        en: "Judging from {evidence}, I believe {addr:target}'s testimony carries greater reason."
+        en: "Judging from {evidence}, I believe {addr:target}'s testimony carries greater reason.",
+        zh: "从{evidence}来看，{self}认为{addr:target}的主张更有道理。", /* 要ネイティブ確認 */
+        ko: "{evidence}로부터 볼 때, {self}는 {addr:target}의 주장 쪽에 도리가 있다고 생각한다.", /* 要ネイティブ確認 */
+        fr: "Jugeant d'après {evidence}, je crois que le témoignage de {addr:target} est plus fondé." /* 要ネイティブ確認 */
       },
       'answer.seer_stance.support_with_order': {
         ja: "{evidence}。名乗りのタイミングと判定理由を考慮し、{self}は{addr:target}を支持する姿勢だ。",
-        en: "{evidence}. Considering the declaration order and reasoning, I tend to support {addr:target}."
+        en: "{evidence}. Considering the declaration order and reasoning, I tend to support {addr:target}.",
+        zh: "{evidence}。考虑到报告的时机和判定理由，{self}倾向于支持{addr:target}。", /* 要ネイティブ確認 */
+        ko: "{evidence}. 신고의 타이밍과 판정 이유를 고려하여, {self}는 {addr:target}을 지지하는 입장이다.", /* 要ネイティブ確認 */
+        fr: "{evidence}. Considérant le moment de la déclaration et le raisonnement, j'ai tendance à soutenir {addr:target}." /* 要ネイティブ確認 */
       },
       'answer.seer_stance.support_with_result': {
         ja: "{evidence}。出された占い結果の一貫性を精査した結果、{addr:target}のほうを真と見ている。",
-        en: "{evidence}. Examining consistency of the readings, I regard {addr:target} as the true one."
+        en: "{evidence}. Examining consistency of the readings, I regard {addr:target} as the true one.",
+        zh: "{evidence}。对提出的占卜结果的一致性进行精查后，认为{addr:target}那边是真的。", /* 要ネイティブ確認 */
+        ko: "{evidence}. 나온 점괘 결과의 일관성을 정사한 결과, {addr:target} 쪽을 진짜로 보고 있다.", /* 要ネイティブ確認 */
+        fr: "{evidence}. Après examen de la cohérence des lectures, je considère {addr:target} comme le vrai." /* 要ネイティブ確認 */
       },
       'answer.seer_stance.neutral_undecided': {
         ja: "どちらを信じるかという問いだが、現状の証言だけではまだ一方を真と断定するには材料が不足している。",
-        en: "Regarding whom to trust: current testimonies alone remain insufficient to pronounce one entirely true."
+        en: "Regarding whom to trust: current testimonies alone remain insufficient to pronounce one entirely true.",
+        zh: "虽然被问到信任哪一方，但仅凭目前的证词，判断谁是真的还缺乏依据。", /* 要ネイティブ確認 */
+        ko: "어느 쪽을 믿는가 하는 질문인데, 현재의 증언만으로는 아직 한쪽을 진짜로 단정하기에 재료가 부족하다.", /* 要ネイティブ確認 */
+        fr: "Concernant à qui faire confiance : les témoignages actuels restent insuffisants pour désigner l'un d'eux comme entièrement vrai." /* 要ネイティブ確認 */
       },
       'answer.seer_stance.neutral_wait_reaction': {
         ja: "まだ決めきれない。両者のこれからの発言と周囲の反応をもう少し観察した上で判断したい。",
-        en: "I cannot yet decide. I wish to observe their upcoming words and reactions before choosing."
+        en: "I cannot yet decide. I wish to observe their upcoming words and reactions before choosing.",
+        zh: "还不能决定。想再观察一下两者接下来的发言和周围的反应后再做判断。", /* 要ネイティブ確認 */
+        ko: "아직 결정할 수 없다. 양자의 앞으로의 발언과 주변의 반응을 조금 더 관찰한 후에 판단하고 싶다.", /* 要ネイティブ確認 */
+        fr: "Je ne peux pas encore décider. J'aimerais observer leurs prochaines paroles et les réactions avant de choisir." /* 要ネイティブ確認 */
       },
       'answer.seer_stance.neutral_caution': {
         ja: "安易にどちらかに肩入れするのは危険だ。偽賢者の誘導に乗らないよう、慎重にログを比較中だ。",
-        en: "Taking sides hastily is dangerous. I am cautiously comparing logs to avoid falling for false steering."
+        en: "Taking sides hastily is dangerous. I am cautiously comparing logs to avoid falling for false steering.",
+        zh: "轻率地站在任何一边都是危险的。为了不被假预言家的引导所迷惑，正在慎重地比较日志。", /* 要ネイティブ確認 */
+        ko: "섣불리 어느 쪽에 편들기는 위험하다. 가짜 현자의 유도에 걸리지 않도록, 신중하게 로그를 비교 중이다.", /* 要ネイティブ確認 */
+        fr: "Prendre parti hâtivement est dangereux. Je compare prudemment les journaux pour éviter d'être manipulé." /* 要ネイティブ確認 */
       },
       'answer.seer_stance.support_scenario': {
         ja: "{evidence}。盤面の人数配分とシナリオの整合性から、{addr:target}を真と考えるのが妥当だ。",
-        en: "{evidence}. Given capacity distribution and scenario consistency, trusting {addr:target} is reasonable."
+        en: "{evidence}. Given capacity distribution and scenario consistency, trusting {addr:target} is reasonable.",
+        zh: "{evidence}。从盘面的人数配比和场景的整合性来看，认为{addr:target}为真是妥当的。", /* 要ネイティブ確認 */
+        ko: "{evidence}. 판세의 인수 배분과 시나리오의 정합성으로부터, {addr:target}을 진짜로 여기는 것이 타당하다.", /* 要ネイティブ確認 */
+        fr: "{evidence}. Vu la répartition des capacités et la cohérence du scénario, il est raisonnable de considérer {addr:target} comme vrai." /* 要ネイティブ確認 */
       },
       'answer.seer_stance.oppose_fake': {
         ja: "{evidence}。これを踏まえると、{addr:target}の主張を真とする根拠は薄い。",
-        en: "{evidence}. Given this, there is little basis to regard {addr:target}'s claim as true."
+        en: "{evidence}. Given this, there is little basis to regard {addr:target}'s claim as true.",
+        zh: "{evidence}。考虑到这一点，将{addr:target}的主张视为真实的根据很薄弱。", /* 要ネイティブ確認 */
+        ko: "{evidence}. 이를 감안하면, {addr:target}의 주장을 진실로 볼 근거가 얇다.", /* 要ネイティブ確認 */
+        fr: "{evidence}. Compte tenu de cela, il y a peu de base pour considérer la déclaration de {addr:target} comme vraie." /* 要ネイティブ確認 */
       },
-
-      // (B) なぜその人物を疑うのか (answer.target_reason.*)
       'answer.target_reason.vote_drift': {
         ja: "{self}が{addr:target}を注視しているのは、投票行動の変遷に説明のつかない不自然さがあるからだ。",
-        en: "I watch {addr:target} because their vote transitions carry an inexplicable awkwardness."
+        en: "I watch {addr:target} because their vote transitions carry an inexplicable awkwardness.",
+        zh: "{self}注意{addr:target}，是因为其投票行动的变迁有无法解释的不自然之处。", /* 要ネイティブ確認 */
+        ko: "{self}가 {addr:target}을 주목하는 것은, 투표 행동의 변천에 설명이 되지 않는 부자연스러움이 있기 때문이다.", /* 要ネイティブ確認 */
+        fr: "Je surveille {addr:target} parce que ses changements de vote présentent une singularité inexplicable." /* 要ネイティブ確認 */
       },
       'answer.target_reason.silence_lurking': {
         ja: "{addr:target}を怪しんでいる理由は、極端に発言が少なく周囲の出方を伺う姿勢が目立つからだ。",
-        en: "I suspect {addr:target} because of their extreme quietness and tendency to merely observe others."
+        en: "I suspect {addr:target} because of their extreme quietness and tendency to merely observe others.",
+        zh: "怀疑{addr:target}的理由是，他发言极端稀少，而且时刻在观察周围动向的姿态很显眼。", /* 要ネイティブ確認 */
+        ko: "{addr:target}을 의심하는 이유는, 발언이 극단적으로 적고 주변의 눈치만 보는 태도가 두드러지기 때문이다.", /* 要ネイティブ確認 */
+        fr: "Je suspecte {addr:target} en raison de son silence extrême et de sa tendance à simplement observer les autres." /* 要ネイティブ確認 */
       },
       'answer.target_reason.contradiction': {
         ja: "{addr:target}の主張には前後の食い違いがある。その点をうやむやにしているのが不審なのだ。",
-        en: "{addr:target}'s claims contradict earlier statements. Leaving that ambiguous is what makes them suspect."
+        en: "{addr:target}'s claims contradict earlier statements. Leaving that ambiguous is what makes them suspect.",
+        zh: "{addr:target}的主张前后存在矛盾。对这一点含糊其辞，这才是我感到可疑的原因。", /* 要ネイティブ確認 */
+        ko: "{addr:target}의 주장에는 앞뒤의 모순이 있다. 그 점을 애매하게 넘기고 있는 것이 불심한 이유다.", /* 要ネイティブ確認 */
+        fr: "Les déclarations de {addr:target} contredisent ses positions antérieures. Laisser cela dans le flou est ce qui le rend suspect." /* 要ネイティブ確認 */
       },
       'answer.target_reason.general_board': {
         ja: "{self}の疑い先は感情ではなく盤面の整合性から導いている。{addr:target}の立ち回りは警戒に値する。",
-        en: "My suspicion comes from board consistency, not emotion. {addr:target}'s positioning warrants vigilance."
+        en: "My suspicion comes from board consistency, not emotion. {addr:target}'s positioning warrants vigilance.",
+        zh: "{self}的怀疑对象不是出于情感，而是从盘面的整合性导出的。{addr:target}的立场值得警惕。", /* 要ネイティブ確認 */
+        ko: "{self}의 의심 대상은 감정이 아니라 판세의 정합성으로부터 도출하고 있다. {addr:target}의 움직임은 경계할 가치가 있다.", /* 要ネイティブ確認 */
+        fr: "Mon soupçon vient de la cohérence du tableau, pas d'émotions. La position de {addr:target} mérite vigilance." /* 要ネイティブ確認 */
       },
-
-      // (C) 何を重視して見ているか (answer.focus_point.*)
       'answer.focus_point.facts_over_emotion': {
         ja: "感情論ではなく、出揃った事実と投票の記録を最も重視すべきだと考えている。",
-        en: "I believe we must prioritize revealed facts and vote logs over emotional rhetoric."
+        en: "I believe we must prioritize revealed facts and vote logs over emotional rhetoric.",
+        zh: "认为应该最优先考虑的不是情感论，而是已经明确的事实和投票记录。", /* 要ネイティブ確認 */
+        ko: "감정론이 아니라, 갖춰진 사실과 투표의 기록을 가장 우선시해야 한다고 생각한다.", /* 要ネイティブ確認 */
+        fr: "Je crois que nous devons prioriser les faits révélés et les journaux de votes, non la rhétorique émotionnelle." /* 要ネイティブ確認 */
       },
       'answer.focus_point.co_and_results': {
         ja: "役職COのタイミングと占い結果が盤面の人数制約と矛盾していないかを最優先で見極めたい。",
-        en: "My focus is whether declaration timings and results contradict village capacity constraints."
+        en: "My focus is whether declaration timings and results contradict village capacity constraints.",
+        zh: "我最优先想弄清楚的是，角色CO的时机和占卜结果是否与盘面的人数制约相矛盾。", /* 要ネイティブ確認 */
+        ko: "최우선으로 보고 싶은 것은, 역할CO의 타이밍과 점괘 결과가 판세의 인원 제약과 모순되지 않는가 하는 점이다.", /* 要ネイティブ確認 */
+        fr: "Ma priorité est de savoir si les moments de déclaration et les résultats contredisent les contraintes de capacité du village." /* 要ネイティブ確認 */
       },
-
-      // (D) 今日の処刑はどうすべきか (answer.general_opinion.*)
       'answer.general_opinion.execute_inconsistent': {
         ja: "本日の処刑先は、発言に最も矛盾が多く、盤面を混乱させている人物にするべきだと考えている。",
-        en: "I believe today's banishment should fall upon whoever causes most confusion through contradiction."
+        en: "I believe today's banishment should fall upon whoever causes most confusion through contradiction.",
+        zh: "认为今日的处决对象，应该是发言中矛盾最多、让盘面陷入混乱的人物。", /* 要ネイティブ確認 */
+        ko: "오늘의 처형 대상은, 발언에 모순이 가장 많고, 판세를 혼란시키고 있는 인물로 해야 한다고 생각한다.", /* 要ネイティブ確認 */
+        fr: "Je crois que l'exécution de ce jour devrait frapper celui qui cause le plus de confusion par ses contradictions." /* 要ネイティブ確認 */
       },
       'answer.general_opinion.narrow_down': {
         ja: "確定白の証言を軸に、怪しい言動を繰り返すグレー枠から候補を絞り込むべきだ。",
-        en: "Anchoring upon confirmed innocents, we should narrow targets among suspicious gray individuals."
+        en: "Anchoring upon confirmed innocents, we should narrow targets among suspicious gray individuals.",
+        zh: "应以确定的白的证词为轴心，从反复做出可疑言行的灰色范围中缩小候选人。", /* 要ネイティブ確認 */
+        ko: "확정 백의 증언을 축으로, 수상한 언행을 반복하는 그레이 범위에서 후보를 좁혀가야 한다.", /* 要ネイティブ確認 */
+        fr: "En s'appuyant sur les innocents confirmés, nous devons réduire les candidats parmi les individus suspects." /* 要ネイティブ確認 */
       },
-
-      // ------------------------------------------------------------
-      // 7. observe (状況観察・所感の共有: 最低8種)
-      // ------------------------------------------------------------
       'observe.general_flow.01': {
         ja: "各人のこれまでの発言を見直しているが、まだ決定的な証拠には至っていない。もう少し議論の行方を見定める必要がある。",
-        en: "Reviewing all words spoken, definitive proof has yet to surface. We must observe further."
+        en: "Reviewing all words spoken, definitive proof has yet to surface. We must observe further.",
+        zh: "虽然在重新检视各人的发言，但还没有到决定性证据。需要再观察一下讨论的走向。", /* 要ネイティブ確認 */
+        ko: "각자의 지금까지의 발언을 돌이켜 보고 있지만, 아직 결정적인 증거에는 이르지 못했다. 의론의 행방을 조금 더 판별할 필요가 있다.", /* 要ネイティブ確認 */
+        fr: "En révisant toutes les paroles, une preuve décisive n'a pas encore émergé. Nous devons observer davantage." /* 要ネイティブ確認 */
       },
       'observe.general_flow.02': {
         ja: "誰が誰に疑いを向け、誰を庇っているのか。議論の構図を冷静に整理することが勝利への鍵になる。",
-        en: "Who suspects whom, and who shields another? Structuring the flow calmly is key to victory."
+        en: "Who suspects whom, and who shields another? Structuring the flow calmly is key to victory.",
+        zh: "谁在怀疑谁，谁在庇护谁。冷静地整理讨论的结构是通往胜利的关键。", /* 要ネイティブ確認 */
+        ko: "누가 누구를 의심하고, 누가 누구를 감싸고 있는가. 의론의 구도를 냉정하게 정리하는 것이 승리로의 열쇠가 된다.", /* 要ネイティブ確認 */
+        fr: "Qui suspecte qui, et qui protège qui ? Structurer calmement le débat est la clé de la victoire." /* 要ネイティブ確認 */
       },
       'observe.general_flow.03': {
         ja: "潜伏している魔物は、必ず議論の混乱や投票の誘導を狙ってくる。不自然な票の動きには警戒を怠るな。",
-        en: "Lurking beasts seek to confuse discussion and steer votes. Stay vigilant against unnatural movements."
+        en: "Lurking beasts seek to confuse discussion and steer votes. Stay vigilant against unnatural movements.",
+        zh: "潜伏的魔物必然会狙击讨论的混乱和投票的引导。对不自然的票数动向要保持警觉。", /* 要ネイティブ確認 */
+        ko: "잠복하고 있는 마물은 반드시 의론의 혼란이나 투표의 유도를 노린다. 부자연스러운 표의 움직임에는 경계를 게을리하지 말라.", /* 要ネイティブ確認 */
+        fr: "Les créatures tapies cherchent à semer la confusion et à manipuler les votes. Restez vigilants face aux mouvements anormaux." /* 要ネイティブ確認 */
       },
       'observe.general_flow.04': {
         ja: "拙速な判断は村の自滅を招く。感情論に流されず、出揃ったファクトに基づいて処刑先を選定すべきだ。",
-        en: "Hasty judgment invites defeat. We must cast our votes on facts, not emotions."
+        en: "Hasty judgment invites defeat. We must cast our votes on facts, not emotions.",
+        zh: "草率的判断会招致村庄的自我毁灭。不要被情感论左右，应基于已经明确的事实来选定处决对象。", /* 要ネイティブ確認 */
+        ko: "성급한 판단은 마을의 자멸을 초래한다. 감정론에 휩쓸리지 말고, 갖춰진 사실에 기반해서 처형 대상을 선정해야 한다.", /* 要ネイティブ確認 */
+        fr: "Un jugement précipité mène à la défaite. Votons sur des faits, non sur des émotions." /* 要ネイティブ確認 */
       },
       'observe.general_flow.05': {
         ja: "発言数の多寡だけで白黒を決めるのは危うい。沈黙の裏にある意図と、多弁な者の論理の破綻を見極めたい。",
-        en: "Deciding guilt merely by speech count is precarious. Discern intent behind silence and flaws in loquacity."
+        en: "Deciding guilt merely by speech count is precarious. Discern intent behind silence and flaws in loquacity.",
+        zh: "仅凭发言多少来判断是非是危险的。想弄清楚沉默背后的意图，以及多话者的逻辑破绽。", /* 要ネイティブ確認 */
+        ko: "발언 수의 많고 적음만으로 흑백을 결정하는 것은 위태롭다. 침묵 뒤에 있는 의도와, 말 많은 자의 논리의 파탄을 판별하고 싶다.", /* 要ネイティブ確認 */
+        fr: "Décider de la culpabilité par le seul nombre de paroles est précaire. Discernons l'intention derrière le silence et les failles dans la prolixité." /* 要ネイティブ確認 */
       },
       'observe.general_flow.06': {
         ja: "出された判定と矛盾する言動をしている者がいないか、記録と照合して精査を進めるべきだ。",
-        en: "Verify if anyone contradicts revealed readings against divination records."
+        en: "Verify if anyone contradicts revealed readings against divination records.",
+        zh: "应该核对记录，精查是否有人做出了与已公开判定相矛盾的言行。", /* 要ネイティブ確認 */
+        ko: "나온 판정과 모순되는 언행을 하고 있는 자는 없는지, 기록과 대조해서 정사를 진행해야 한다.", /* 要ネイティブ確認 */
+        fr: "Vérifiez si quelqu'un contredit les lectures révélées en consultant les archives." /* 要ネイティブ確認 */
       },
       'observe.general_flow.07': {
         ja: "議論が堂々巡りになりつつある。いま一度、客観的な事実関係を再確認して整理しよう。",
-        en: "Discussion is circling. Let us re-examine and organize objective factual relationships once more."
+        en: "Discussion is circling. Let us re-examine and organize objective factual relationships once more.",
+        zh: "讨论开始陷入兜圈子的状态。请再次重新确认并整理客观的事实关系。", /* 要ネイティブ確認 */
+        ko: "의론이 제자리 걸음이 되어가고 있다. 다시 한번, 객관적인 사실 관계를 재확인하고 정리하자.", /* 要ネイティブ確認 */
+        fr: "Le débat tourne en rond. Réexaminons et organisons une fois de plus les relations factuelles objectives." /* 要ネイティブ確認 */
       },
       'observe.general_flow.08': {
         ja: "残り人数と魔物の潜伏可能数を意識しながら、ミスリードを誘う発言に惑わされないようにしたい。",
-        en: "Mindful of survivor count and lurking capacity, let us avoid being swayed by misleading words."
+        en: "Mindful of survivor count and lurking capacity, let us avoid being swayed by misleading words.",
+        zh: "要时刻意识到剩余人数和魔物的潜伏可能人数，不要被引发误判的发言所迷惑。", /* 要ネイティブ確認 */
+        ko: "잔여 인원과 마물의 잠복 가능 수를 의식하면서, 오해를 유도하는 발언에 흔들리지 않도록 하고 싶다.", /* 要ネイティブ確認 */
+        fr: "En gardant à l'esprit le nombre de survivants et la capacité de dissimulation, évitons d'être trompés par des propos fallacieux." /* 要ネイティブ確認 */
       }
     };
 
@@ -19457,7 +20658,7 @@ function realizeSpeech(plan, speaker, mode = 'template') {
       }
 
       const templateObj = PIPELINE_TEMPLATES[chosenId] || PIPELINE_TEMPLATES['observe.general_flow.01'];
-      const rawTemplate = templateObj[lang] || templateObj.ja;
+      const rawTemplate = templateObj[lang] || templateObj.en || templateObj.ja;
       // 【第4段階】factData の具体値を {evidence} に埋め込む
       let evidenceFact = (plan.evidences && plan.evidences[0] && plan.evidences[0].fact) ? plan.evidences[0].fact : '言動の整合性';
       if (factData) {
@@ -19531,7 +20732,7 @@ function generatePipelineDiscussionSpeech(speaker, context) {
       const chosenId = (validIds.length > 0 ? pickRandom(validIds) : pickRandom(matchingIds)) || Object.keys(PIPELINE_TEMPLATES)[0];
 
       const templateObj = PIPELINE_TEMPLATES[chosenId];
-      const rawTemplate = templateObj[lang] || templateObj.ja;
+      const rawTemplate = templateObj[lang] || templateObj.en || templateObj.ja;
 
       let evidenceText = '';
       if (plan.evidences && plan.evidences.includes('logic_busted')) {
@@ -20124,7 +21325,7 @@ function generatePipelineDiscussionSpeech(speaker, context) {
         if (safeFallbackKeys.length > 0) {
           const fallbackKey = pickRandom(safeFallbackKeys);
           const tmpl = PIPELINE_TEMPLATES[fallbackKey];
-          const raw = tmpl[currentAppLanguage || 'ja'] || tmpl.ja;
+          const raw = tmpl[currentAppLanguage || 'en'] || tmpl.en || tmpl.ja;
           const targetChar = aliveChars.find(c => c !== speaker) || speaker;
           const fallbackPlan = { intent: fallbackKey.split('.')[0], target: targetChar };
           const filled = raw.replace(/\{evidence\}/g, '状況の推移');
@@ -26153,3 +27354,55 @@ addLogItem(`💬 ${speakerDisplayName}`, '', formattedMsg, 'ai-discussion', spea
   </script>
 </body>
 </html>
+,
+        zh: "{evidence}，{addr:target}的说法根本站不住脚。要求给出明确的解释。", /* 要ネイティブ確認 */
+        ko: "{evidence}라는 사실이 있는 이상, {addr:target}의 주장은 논리적으로 맞지 않는다. 명확한 설명을 요구한다.", /* 要ネイティブ確認 */
+        fr: "Au vu de {evidence}, la théorie de {addr:target} ne tient pas. J'exige une explication claire." /* 要ネイティブ確認 */,
+        zh: "应该核对客观日志。{evidence}。{addr:target}，这个矛盾你如何解释？", /* 要ネイティブ確認 */
+        ko: "객관적인 로그를 확인해야 한다. {evidence}. {addr:target}, 이 모순을 어떻게 설명하겠는가?", /* 要ネイティブ確認 */
+        fr: "Examinons les journaux objectifs. {evidence}. {addr:target}, comment expliques-tu cet écart ?" /* 要ネイティブ確認 */,
+        zh: "{addr:target}，你从刚才开始发言就极端稀少。保持沉默只会让嫌疑越来越深。", /* 要ネイティブ確認 */
+        ko: "{addr:target}, 아까부터 발언이 극단적으로 적다. 계속 침묵을 지켜도 의혹만 깊어질 뿐이다.", /* 要ネイティブ確認 */
+        fr: "{addr:target}, tu n'as pratiquement pas parlé depuis tout à l'heure. Rester silencieux ne fera qu'approfondir les soupçons." /* 要ネイティブ確認 */,
+        zh: "{addr:target}只是在观察周围动向，却不主动分析，这种姿态看起来像是潜伏魔物的行为。", /* 要ネイティブ確認 */
+        ko: "주변의 눈치만 보며 스스로 추리를 말하지 않는 {addr:target}의 태도는 잠복한 마물의 움직임처럼 보인다.", /* 要ネイティブ確認 */
+        fr: "Se contenter d'observer les autres sans partager son propre raisonnement, {addr:target}, ressemble au comportement d'une créature tapie dans l'ombre." /* 要ネイティブ確認 */,
+        zh: "{addr:target}，试图用沉默蒙混过关是没用的。现在正是为了村子，说出你的见解的时候。", /* 要ネイティブ確認 */
+        ko: "{addr:target}, 침묵으로 넘어가려 해도 소용없다. 지금이야말로 마을을 위해 의견을 밝혀 주게.", /* 要ネイティブ確認 */
+        fr: "{addr:target}, le silence ne te sauvera pas. Avance et exprime ton point de vue pour le village, maintenant." /* 要ネイティブ確認 */,
+        zh: "{addr:target}只是怀疑他人，却没有提出具体事实。你的判断依据在哪里？", /* 要ネイティブ確認 */
+        ko: "{addr:target}, 다른 사람을 의심하기만 하고 구체적인 사실이 제시되지 않았다. 그 판단의 근거는 어디에 있는가?", /* 要ネイティブ確認 */
+        fr: "{addr:target}, tu soupçonnes les autres sans jamais pointer de faits concrets. Sur quoi se fonde ton jugement ?" /* 要ネイティブ確認 */,
+        zh: "{addr:target}，关于目前有两位预言家并立的现状，你认为哪一方的占卜结果更值得信任？", /* 要ネイティブ確認 */
+        ko: "{addr:target}, 현자가 2명 나란히 서 있는 현재 상황에 대해, 어느 쪽의 점괘 결과를 더 신뢰해야 한다고 생각하는가?", /* 要ネイティブ確認 */
+        fr: "{addr:target}, face à la présence de deux Voyants, quelle révélation de divination juges-tu la plus digne de confiance ?" /* 要ネイティブ確認 */,
+        zh: "{addr:target}，目前有对立预言家出现，你打算支持哪一方的主张？", /* 要ネイティブ確認 */
+        ko: "{addr:target}, 대립하는 현자가 나온 판세인데, 그대는 어느 쪽의 주장을 지지할 방침인가?", /* 要ネイティブ確認 */
+        fr: "{addr:target}, face à des Voyants rivaux, quelle déclaration as-tu l'intention de soutenir ?" /* 要ネイティブ確認 */,
+        zh: "{addr:target}，请告诉我们你在目前局势中最怀疑的人物，以及得出该判断的客观根据。", /* 要ネイティブ確認 */
+        ko: "{addr:target}, 지금 판세에서 가장 의심스럽다고 보는 인물과, 그 판단에 이른 객관적인 근거를 들려 주게.", /* 要ネイティブ確認 */
+        fr: "{addr:target}, dis-nous qui tu suspectes le plus dans cette assemblée, et les preuves objectives qui sous-tendent ce jugement." /* 要ネイティブ確認 */,
+        zh: "{addr:target}，能否更具体地说明你怀疑那个人的理由？请分享判断依据。", /* 要ネイティブ確認 */
+        ko: "{addr:target}, 그 사람을 의심하는 이유를 좀 더 구체적으로 설명해 줄 수 없겠는가? 판단의 재료를 공유해 주게.", /* 要ネイティブ確認 */
+        fr: "{addr:target}, pourrais-tu expliquer plus concrètement ta raison de douter de cette personne ?" /* 要ネイティブ確認 */,
+        zh: "{addr:target}，你最在关注的人是谁？如果有什么感觉不自然的言行，请告诉我们。", /* 要ネイティブ確認 */
+        ko: "{addr:target}, 그대가 주목하고 있는 인물은 누구인가? 부자연스럽다고 느낀 언행이 있으면 알려 주게.", /* 要ネイティブ確認 */
+        fr: "{addr:target}, qui observes-tu le plus attentivement ? Partage tout comportement que tu as trouvé anormal." /* 要ネイティブ確認 */,
+        zh: "{addr:target}，看了这么久的讨论流程，有没有什么让你觉得有疑问或不自然的言行？", /* 要ネイティブ確認 */
+        ko: "{addr:target}, 지금까지의 의론 흐름을 보아서, 뭔가 걸리는 점이나 부자연스럽게 느낀 언행은 없었는가?", /* 要ネイティブ確認 */
+        fr: "{addr:target}, en observant les débats jusqu'à présent, as-tu remarqué un comportement suspect ou inhabituel ?" /* 要ネイティブ確認 */,
+        zh: "{addr:target}，在决定今日的处决对象时，你认为最应该重视的事实是什么？", /* 要ネイティブ確認 */
+        ko: "{addr:target}, 오늘의 처형 대상을 결정하는 데 있어서, 가장 중시해야 할 사실은 무엇이라고 생각하는가?", /* 要ネイティブ確認 */
+        fr: "{addr:target}, quel fait considères-tu comme primordial pour décider qui exécuter ce jour ?" /* 要ネイティブ確認 */,
+        zh: "{addr:target}，只是事后报告出各种方便的结果。作为真正的预言家，绝对无法坐视不理。", /* 要ネイティブ確認 */
+        ko: "{addr:target}, 뒤늦게 편리한 결과만 늘어놓고 있다. 진정한 현자로서 절대 묵과할 수 없다.", /* 要ネイティブ確認 */
+        fr: "{addr:target}, tes divinations ne sont que des afterthoughts commodes. En tant que vrai Voyant, je ne tolérerai pas cela." /* 要ネイティブ確認 */,
+        zh: "{addr:target}，请停止毫无根据的指控！处决{self}将会让村庄失去一个无辜的人。", /* 要ネイティブ確認 */
+        ko: "{addr:target}, 근거 없는 억측은 그만해 주게! {self}를 처형하면 무고한 사람을 잃게 된다.", /* 要ネイティブ確認 */
+        fr: "{addr:target}, cesse ces allégations sans fondement ! Exécuter {self} privera le village d'une vie innocente." /* 要ネイティブ確認 */,
+        zh: "{addr:target}，在恐慌的驱使下怀疑{self}是本末倒置。真正应该追究的魔物应该在别处！", /* 要ネイティブ確認 */
+        ko: "{addr:target}, 공황 속에서 {self}를 의심하는 것은 사리에 맞지 않는다. 지금 추궁해야 할 진정한 마물은 다른 곳에 있을 것이다!", /* 要ネイティブ確認 */
+        fr: "{addr:target}, douter de {self} dans la panique est une erreur de jugement. La vraie créature à exécuter se trouve ailleurs !" /* 要ネイティブ確認 */,
+        zh: "从{evidence}来看，{self}认为{addr:target}的主张更有道理。", /* 要ネイティブ確認 */
+        ko: "{evidence}로부터 볼 때, {self}는 {addr:target}의 주장 쪽에 도리가 있다고 생각한다.", /* 要ネイティブ確認 */
+        fr: "Jugeant d'après {evidence}, je crois que le témoignage de {addr:target} est plus fondé." /* 要ネイティブ確認 */
