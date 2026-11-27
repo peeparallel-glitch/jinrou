@@ -3814,45 +3814,73 @@
     #endroll-content {
       top: 100vh; /* 初期位置は画面外下（JS側でアニメーション開始） */
     }
+        #endroll-content .endroll-head-title {
+      font-size: 1.85rem;
+      letter-spacing: 0.12em;
+      color: #f8fafc;
+      margin-bottom: 1.2rem;
+      font-weight: 700;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95), 0 0 16px rgba(255, 255, 255, 0.35);
+    }
     #endroll-content .endroll-title {
-      font-size: 2rem;
-      letter-spacing: 0.35em;
-      color: #f5c97a;
+      font-size: 2.2rem;
+      letter-spacing: 0.2em;
+      color: #fbbf24;
       margin-bottom: 4rem;
-      font-weight: bold;
-      text-shadow: 0 0 24px rgba(220,160,60,0.6);
+      font-weight: 700;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9), 0 0 16px rgba(251, 191, 36, 0.45);
     }
     #endroll-content .endroll-section {
-      font-size: 1.05rem;
-      color: #a08060;
-      letter-spacing: 0.25em;
+      font-size: 1.18rem;
+      color: #f5c97a;
+      letter-spacing: 0.12em;
+      font-weight: 600;
       margin-top: 3.5rem;
-      margin-bottom: 0.6rem;
-      border-bottom: 1px solid rgba(160,120,60,0.35);
-      padding-bottom: 0.4rem;
+      margin-bottom: 0.8rem;
+      border-bottom: 1px solid rgba(245, 201, 122, 0.4);
+      padding-bottom: 0.45rem;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85);
     }
     #endroll-content .endroll-name {
-      font-size: 1.3rem;
-      color: #e8d4a8;
-      letter-spacing: 0.2em;
-      margin: 0.5rem 0;
+      font-size: 1.45rem;
+      color: #f8fafc;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      margin: 0.6rem 0;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95);
     }
     #endroll-content .endroll-spacer {
-      height: 6rem;
+      height: 4.5rem;
     }
     #endroll-content .endroll-fin {
-      font-size: 2.4rem;
-      letter-spacing: 0.6em;
-      color: #f5c97a;
+      font-size: 2.65rem;
+      letter-spacing: 0.3em;
+      color: #fbbf24;
+      font-weight: 700;
       margin-top: 6rem;
-      text-shadow: 0 0 30px rgba(220,160,60,0.7);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95), 0 0 20px rgba(251, 191, 36, 0.5);
     }
     #endroll-content .endroll-thanks {
-      font-size: 1.15rem;
-      color: #c8a870;
-      letter-spacing: 0.35em;
-      margin-top: 3rem;
+      font-size: 1.28rem;
+      color: #f1f5f9;
+      letter-spacing: 0.15em;
+      font-weight: 600;
+      margin-top: 3.5rem;
       margin-bottom: 12rem;
+      line-height: 1.8;
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.9);
+    }
+    #endroll-content .endroll-copy {
+      font-size: 1.05rem;
+      color: #cbd5e1;
+      letter-spacing: 0.06em;
+      font-weight: 500;
+    }
+    #endroll-content .endroll-version {
+      font-size: 0.95rem;
+      color: #94a3b8;
+      letter-spacing: 0.08em;
+      font-weight: 500;
     }
 
     /* ========== 信頼度0 ゲームオーバー演出 ========== */
@@ -4149,7 +4177,7 @@
 
   <!-- 🎞️ エンドロールオーバーレイ -->
   <div id="endroll-overlay" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:#000; z-index:10000005; overflow:hidden; opacity:1; transition:opacity 1.2s ease;">
-    <div id="endroll-content" style="position:absolute; left:50%; transform:translateX(-50%); width:min(680px,90vw); text-align:center; color:#d4b896; font-family:'Yu Mincho','Hiragino Mincho ProN','Georgia',serif; white-space:pre-line;">
+    <div id="endroll-content" style="position:absolute; left:50%; transform:translateX(-50%); width:min(720px,92vw); text-align:center; color:#f8fafc; font-family:'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, 'Noto Sans SC', 'Noto Sans KR', sans-serif; white-space:pre-line;">
     </div>
     <button id="endroll-skip-btn" onclick="skipEndroll()" style="position:fixed; bottom:2rem; right:2rem; background:rgba(60,40,10,0.7); color:#d4b896; border:1px solid #78350f; border-radius:20px; padding:0.5rem 1.4rem; font-size:0.88rem; cursor:pointer; z-index:10000021; letter-spacing:0.1em;">スキップ ⏭</button>
   </div>
@@ -7222,6 +7250,8 @@ ${speakerName}の発言:`;
     // =====================================================
     // 🌐 多言語対応システム (i18n: ja / en / zh / ko)
     // =====================================================
+    const GAME_VERSION = "v1.0.0";
+
     const I18N_TRANSLATIONS = {
       ja: {
         main_title: "ぼっち人狼<br><span class=\"sub-title\">〜審判の勇者〜</span>",
@@ -9087,6 +9117,11 @@ ${speakerName}の発言:`;
       if (!container) return;
 
       const currentLang = lang || currentAppLanguage || 'ja';
+      const t = I18N_TRANSLATIONS[currentLang] || I18N_TRANSLATIONS.ja;
+      const btnReplay = document.getElementById('btn-tutorial-replay-play');
+      if (btnReplay && t && t.btn_tutorial_replay) {
+        btnReplay.textContent = t.btn_tutorial_replay;
+      }
 
       if (currentLang === 'fr') {
         container.innerHTML = `
@@ -11376,6 +11411,9 @@ ${speakerName}の発言:`;
           setTimeout(() => nextTutorialStep(), 50);
           return;
         }
+        try {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
+        } catch (e) {}
       }
 
       const lang = currentAppLanguage || 'ja';
@@ -26627,72 +26665,232 @@ addLogItem(`💬 ${speakerDisplayName}`, '', formattedMsg, 'ai-discussion', spea
     let _endrollSkipResolve = null;
 
     /** エンドロールのHTMLコンテンツを生成（仮テキスト） */
-    function buildEndrollHTML() {
-      return `
-<div class="endroll-title">―― Staff Roll ――</div>
+    const ENDROLL_CONFIG = {
+  headerTitle: {
+    ja: "『ぼっち人狼 〜審判の勇者〜』",
+    en: "Solo Werewolf ~The Judgment of the Hero~",
+    zh: "《独行人狼 〜审判之勇者〜》",
+    ko: "『나홀로 늑대인간 〜심판의 용사〜』",
+    fr: "« Loup-Garou Solo ~Le Jugement du Héros~ »"
+  },
+  aiNotice: {
+    ja: "画像生成AI(Gemini、ChatGPT)を使用",
+    en: "Images generated with AI (Gemini, ChatGPT)",
+    zh: "使用图像生成AI（Gemini、ChatGPT）",
+    ko: "이미지 생성 AI(Gemini, ChatGPT) 사용",
+    fr: "Images générées avec l'IA (Gemini, ChatGPT)"
+  },
+  sections: [
+    {
+      title: {
+        ja: "開発・制作",
+        en: "Development & Production",
+        zh: "开发·制作",
+        ko: "개발·제작",
+        fr: "Développement & Production"
+      },
+      items: [
+        "PeecyaSOFT"
+      ]
+    },
+    {
+      title: {
+        ja: "ゲームデザイン・シナリオ・プログラム",
+        en: "Game Design, Scenario & Programming",
+        zh: "游戏设计·剧本·程序",
+        ko: "게임 디자인·시나리오·프로그래밍",
+        fr: "Conception du Jeu, Scénario & Programmation"
+      },
+      items: [
+        "PeecyaSOFT",
+        {
+          ja: "勇者の村 制作委員会",
+          en: "Hero Village Production Committee",
+          zh: "勇者之村 制作委员会",
+          ko: "용사의 마을 제작위원회",
+          fr: "Comité de Production du Village du Héros"
+        },
+        {
+          ja: "コードの魔術師",
+          en: "Code Sorcerer",
+          zh: "代码魔术师",
+          ko: "코드의 마술사",
+          fr: "Le Sorcier du Code"
+        }
+      ]
+    },
+    {
+      title: {
+        ja: "背景・グラフィック",
+        en: "Backgrounds & Graphics",
+        zh: "背景·图形",
+        ko: "배경·그래픽",
+        fr: "Arrière-plans & Graphismes"
+      },
+      useAiNotice: true,
+      items: [
+        {
+          ja: "レムの国の画工たちに、感謝を込めて",
+          en: "With heartfelt thanks to the painters of the Realm of Rem",
+          zh: "怀着由衷的谢意献给莱姆王国的画师们",
+          ko: "레무 왕국의 화공들에게 감사를 담아",
+          fr: "Avec toute notre gratitude envers les peintres du Royaume de Rem"
+        }
+      ]
+    },
+    {
+      title: {
+        ja: "音楽・効果音",
+        en: "Music & Sound Effects",
+        zh: "音乐·音效",
+        ko: "음악·효과음",
+        fr: "Musique & Effets Sonores"
+      },
+      items: [
+        "OtoLogic (https://otologic.jp)",
+        "魔王魂",
+        "効果音ラボ",
+        "Springin' Sound Stock",
+        {
+          ja: "BGMの精霊たちに、感謝を込めて",
+          en: "With heartfelt thanks to the spirits of BGM",
+          zh: "怀着由衷的谢意献给背景音乐的精灵们",
+          ko: "BGM의 정령들에게 감사를 담아",
+          fr: "Avec toute notre gratitude envers les esprits des musiques"
+        }
+      ]
+    },
+    {
+      title: {
+        ja: "ナレーション",
+        en: "Narration",
+        zh: "旁白",
+        ko: "내레이션",
+        fr: "Narration"
+      },
+      items: [
+        {
+          ja: "お使いの環境の音声読み上げ機能",
+          en: "Text-to-Speech function of your device",
+          zh: "您设备环境中的文本朗读功能",
+          ko: "사용 기기 환경의 텍스트 낭독 기능",
+          fr: "Fonction de synthèse vocale de votre appareil"
+        },
+        {
+          ja: "語り部の老賢者を添えて",
+          en: "Accompanied by the Storyteller, the Wise Elder",
+          zh: "伴随吟游老贤者的讲述",
+          ko: "이야기꾼 현자 노인을 곁들여",
+          fr: "Accompagné par le vieux sage conteur"
+        }
+      ]
+    },
+    {
+      title: {
+        ja: "スペシャルサンクス",
+        en: "Special Thanks",
+        zh: "特别鸣谢",
+        ko: "스페셜 땡스",
+        fr: "Remerciements Particuliers"
+      },
+      items: [
+        {
+          ja: "テストプレイに協力してくださった皆さま",
+          en: "All Playtesters",
+          zh: "所有参与测试的玩家",
+          ko: "테스트 플레이에 협력해 주신 모든 분들",
+          fr: "Tous les testeurs du jeu"
+        },
+        {
+          ja: "この村を訪れてくれた、あなたへ",
+          en: "To you, who visited this village",
+          zh: "献给造访此村的你",
+          ko: "이 마을을 찾아와 준 당신에게",
+          fr: "À vous, qui avez foulé le sol de ce village"
+        }
+      ]
+    },
+    {
+      title: {
+        ja: "使用ライブラリ・素材",
+        en: "Libraries & Materials Used",
+        zh: "使用库·素材",
+        ko: "사용 라이브러리·소재",
+        fr: "Bibliothèques & Ressources Utilisées"
+      },
+      items: [
+        {
+          ja: "(各権利者様に感謝申し上げます)",
+          en: "(Heartfelt thanks to all copyright holders)",
+          zh: "（由衷感谢各位著作权持有人）",
+          ko: "(각 권리자분들께 깊은 감사를 드립니다)",
+          fr: "(Nos sincères remerciements à tous les ayants droit)"
+        }
+      ]
+    }
+  ],
+  thanks: {
+    ja: "ご プ レ イ あ り が と う ご ざ い ま し た",
+    en: "Thank you for playing!",
+    zh: "感谢您的游玩！",
+    ko: "플레이해 주셔서 감사합니다!",
+    fr: "Merci d'avoir joué !"
+  },
+  titleLogo: {
+    ja: "―― 『ぼっち人狼 〜審判の勇者〜』 ――",
+    en: "―― Solo Werewolf ~The Judgment of the Hero~ ――",
+    zh: "―― 独行人狼 〜审判之勇者〜 ――",
+    ko: "―― 나홀로 늑대인간 〜심판의 용사〜 ――",
+    fr: "―― Loup-Garou Solo ~Le Jugement du Héros~ ――"
+  },
+  copyright: "© 2026 PeecyaSOFT. All rights reserved."
+};
 
-<div class="endroll-section">ゲームデザイン・シナリオ</div>
-<div class="endroll-name">勇者の村 制作委員会</div>
+function buildEndrollHTML(langCode) {
+  const lang = langCode || (typeof currentAppLanguage !== 'undefined' ? currentAppLanguage : 'ja') || 'ja';
+  const headerTitle = (ENDROLL_CONFIG.headerTitle && (ENDROLL_CONFIG.headerTitle[lang] || ENDROLL_CONFIG.headerTitle.ja)) || '『ぼっち人狼 〜審判の勇者〜』';
+  let html = '<div class="endroll-head-title">' + headerTitle + '</div>' +
+             '<div class="endroll-title">―― Staff Roll ――</div>';
 
-<div class="endroll-spacer"></div>
+  ENDROLL_CONFIG.sections.forEach(sec => {
+    const secTitle = sec.title[lang] || sec.title.en || sec.title.ja;
+    html += '<div class="endroll-spacer"></div>';
+    html += '<div class="endroll-section">【' + secTitle + '】</div>';
 
-<div class="endroll-section">キャラクターデザイン</div>
-<div class="endroll-name">村の絵師たち</div>
-
-<div class="endroll-spacer"></div>
-
-<div class="endroll-section">プログラム</div>
-<div class="endroll-name">コードの魔術師</div>
-
-<div class="endroll-spacer"></div>
-
-<div class="endroll-section">音楽・効果音</div>
-<div class="endroll-name">BGMの精霊</div>
-
-<div class="endroll-spacer"></div>
-
-<div class="endroll-section">背景・グラフィック</div>
-<div class="endroll-name">レムの国の画工たち</div>
-
-<div class="endroll-spacer"></div>
-
-<div class="endroll-section">ナレーション</div>
-<div class="endroll-name">語り部の老賢者</div>
-
-<div class="endroll-spacer"></div>
-
-<div class="endroll-section">スペシャルサンクス</div>
-<div class="endroll-name">テストプレイに協力してくださった皆さま</div>
-<div class="endroll-name">村人役を担ってくれたＡＩたちへ</div>
-
-<div class="endroll-spacer"></div>
-<div class="endroll-spacer"></div>
-
-<div class="endroll-section">使用ライブラリ・素材</div>
-<div class="endroll-name">（各権利者様に感謝申し上げます）</div>
-
-<div class="endroll-spacer"></div>
-<div class="endroll-spacer"></div>
-
-<div class="endroll-fin">Fin.</div>
-
-<div class="endroll-thanks">
-ご プ レ イ あ り が と う ご ざ い ま し た
-
-―― 『ぼっち人狼 〜審判の勇者〜』 ――
-</div>
-`;
+    if (sec.useAiNotice) {
+      const noticeText = ENDROLL_CONFIG.aiNotice[lang] || ENDROLL_CONFIG.aiNotice.en || ENDROLL_CONFIG.aiNotice.ja;
+      html += '<div class="endroll-name">' + noticeText + '</div>';
     }
 
-    /**
-     * エンドロールを表示して完了/スキップ後に onDone を呼ぶ
-     * @param {Function} onDone
-     */
-    /**
-     * @param {Function} onDone
-     * @param {boolean} [alreadyVisible=false] - trueならoverlay表示・コンテンツ初期化をスキップ
-     */
-    function showEndroll(onDone, alreadyVisible) {
+    if (sec.items && Array.isArray(sec.items)) {
+      sec.items.forEach(item => {
+        let text = '';
+        if (typeof item === 'string') {
+          text = item;
+        } else if (item && typeof item === 'object') {
+          text = item[lang] || item.en || item.ja || '';
+        }
+        html += '<div class="endroll-name">' + text + '</div>';
+      });
+    }
+  });
+
+  html += '<div class="endroll-spacer"></div><div class="endroll-spacer"></div>';
+  html += '<div class="endroll-fin">Fin.</div>';
+
+  const thanksText = ENDROLL_CONFIG.thanks[lang] || ENDROLL_CONFIG.thanks.en || ENDROLL_CONFIG.thanks.ja;
+  const titleText = ENDROLL_CONFIG.titleLogo[lang] || ENDROLL_CONFIG.titleLogo.en || ENDROLL_CONFIG.titleLogo.ja;
+
+  html += '<div class="endroll-thanks">' +
+          thanksText + '<br><br>' +
+          titleText + '<br><br>' +
+          '<span class="endroll-copy">' + ENDROLL_CONFIG.copyright + '</span>' +
+          '</div>';
+
+  return html;
+}
+
+function showEndroll(onDone, alreadyVisible) {
       const overlay  = document.getElementById('endroll-overlay');
       const content  = document.getElementById('endroll-content');
       if (!overlay || !content) { if (onDone) onDone(); return; }
